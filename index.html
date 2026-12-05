@@ -1,411 +1,1086 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d35">
 <title>منصة المالية الرقمية الليبية</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <style>
 :root{--navy:#101d35;--navy2:#1c3151;--gold:#c5a365;--bg:#f3f5f8;--line:#e5e9ef;--text:#263247;--muted:#788598;--green:#25815a;--red:#b74444}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#fff}button:disabled{opacity:.55;cursor:wait}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}textarea{min-height:85px}header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:19px;font-weight:bold;color:#e3c586}.brand small{display:block;color:#c4cfdd;font-size:11px;margin-top:6px;font-weight:normal}.wrap{max-width:1300px;margin:24px auto;padding:0 15px}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px;box-shadow:0 5px 20px #15243b09}.login{max-width:460px;margin:35px auto}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}.field{margin:13px 0}.field label{display:block;font-size:13px;margin-bottom:7px}.primary{background:var(--navy)}.secondary{background:#e9edf3;color:var(--navy)}.danger{background:var(--red)}.success{background:var(--green)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.tabs button{background:#edf0f5;color:var(--navy);font-size:12px}.tabs button.active{background:var(--navy);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{margin:0}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;color:var(--navy);font-size:24px;margin-top:10px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:15px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f6f7f9;color:#657186}.notice{padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.7;white-space:pre-wrap}.info{background:#edf3fb;color:#294c78}.ok{background:#edf8f1;color:#23734d}.err{background:#fff0f0;color:#a42e2e}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{max-width:280px}.empty{text-align:center;color:var(--muted);padding:20px}.small{padding:7px 9px;font-size:11px}.badge{display:inline-block;padding:5px 9px;background:#edf1f5;border-radius:20px;font-size:11px}.actions{display:flex;gap:7px;flex-wrap:wrap}footer{text-align:center;padding:25px;color:#8490a2;font-size:11px}@media(max-width:600px){header{padding:15px}.brand{font-size:16px}.panel{padding:14px}.login{margin:20px auto}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+textarea{min-height:80px}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:bold;color:#e3c586}
+.brand small{display:block;color:#c4cfdd;font-size:11px;margin-top:6px;font-weight:normal}
+.wrap{max-width:1400px;margin:22px auto;padding:0 14px}
+.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px;box-shadow:0 5px 20px #15243b09}
+.login{max-width:450px;margin:35px auto}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;margin-bottom:6px}
+.primary{background:var(--navy)}
+.secondary{background:#e9edf3;color:var(--navy)}
+.danger{background:var(--red)}
+.success{background:var(--green)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.tabs button{background:#edf0f5;color:var(--navy);font-size:12px}
+.tabs button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{margin:0}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;color:var(--navy);font-size:23px;margin-top:9px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:13px 0}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
+th{background:#f6f7f9;color:#657186}
+.notice{padding:11px;border-radius:9px;margin:10px 0;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.info{background:#edf3fb;color:#294c78}
+.ok{background:#edf8f1;color:#23734d}
+.err{background:#fff0f0;color:#a42e2e}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input{max-width:280px}
+.small{padding:6px 9px;font-size:11px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 8px;background:#edf1f5;border-radius:20px;font-size:11px}
+.modal{position:fixed;inset:0;background:#07132699;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+.modalbox{background:white;border-radius:14px;padding:18px;width:min(650px,100%);max-height:90vh;overflow:auto}
+.modalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
+@media(max-width:600px){header{padding:14px}.brand{font-size:16px}.panel{padding:13px}.login{margin:20px auto}}
+</style>
+</head>
 <body>
-<header><div class="brand">المالية الرقمية الليبية<small>منصة الخدمات المالية والإدارية — نسخة تجريبية</small></div><div id="userArea" class="hidden actions"><span id="userName"></span><button id="logout" class="danger">خروج</button></div></header>
+<header>
+<div class="brand">المالية الرقمية الليبية
+<small>منصة الخدمات المالية والإدارية — نسخة تجريبية</small>
+</div>
+<div id="userArea" class="hidden actions">
+<span id="userName"></span>
+<button id="logout" class="danger">خروج</button>
+</div>
+</header>
 <main class="wrap">
+
 <section id="auth" class="panel login">
-<h2 id="authTitle">تسجيل الدخول</h2><p class="muted">أهلاً بك في منصة المالية الرقمية الليبية.</p>
-<form id="loginForm"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" required></div><button class="primary" style="width:100%">دخول</button></form>
-<form id="signupForm" class="hidden"><div class="field"><label>الاسم الكامل</label><input id="newName" required maxlength="120"></div><div class="field"><label>البريد الإلكتروني</label><input id="newEmail" type="email" required></div><div class="field"><label>رقم الهاتف</label><input id="newPhone"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="newPassword" type="password" minlength="8" required></div><button class="primary" style="width:100%">إنشاء حساب مواطن</button></form>
-<div id="authMsg"></div><p style="text-align:center"><button id="toggleAuth" class="secondary">إنشاء حساب مواطن جديد</button></p></section>
+<h2 id="authTitle">تسجيل الدخول</h2>
+<p class="muted">أهلاً بك في منصة المالية الرقمية الليبية.</p>
+<form id="loginForm">
+<div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required></div>
+<div class="field"><label>كلمة المرور</label><input id="password" type="password" required></div>
+<button class="primary" style="width:100%">دخول</button>
+</form>
+<form id="signupForm" class="hidden">
+<div class="field"><label>الاسم الكامل</label><input id="newName" required maxlength="120"></div>
+<div class="field"><label>البريد الإلكتروني</label><input id="newEmail" type="email" required></div>
+<div class="field"><label>رقم الهاتف</label><input id="newPhone"></div>
+<div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="newPassword" type="password" minlength="8" required></div>
+<button class="primary" style="width:100%">إنشاء حساب مواطن</button>
+</form>
+<div id="authMsg"></div>
+<p style="text-align:center"><button id="toggleAuth" class="secondary">إنشاء حساب مواطن جديد</button></p>
+</section>
 
 <section id="admin" class="hidden">
-<div class="panel"><div class="toolbar"><div><h2>لوحة إدارة المنصة</h2><p class="muted">إدارة الجهات والموظفين والبيانات والخدمات.</p></div><button id="refreshAdmin" class="primary">تحديث</button></div><div id="adminMsg"></div></div>
-<div class="grid">
-<div class="stat"><span>الجهات</span><strong id="nOrg">0</strong></div><div class="stat"><span>الموظفون</span><strong id="nEmp">0</strong></div><div class="stat"><span>المرتبات</span><strong id="nSal">0</strong></div><div class="stat"><span>العلاوات</span><strong id="nAll">0</strong></div><div class="stat"><span>الإفراجات</span><strong id="nRel">0</strong></div><div class="stat"><span>الطلبات</span><strong id="nReq">0</strong></div>
+<div class="panel">
+<div class="toolbar">
+<div><h2>لوحة إدارة المنصة</h2>
+<p class="muted">إدارة الجهات والموظفين والمرتبات والعلاوات والإفراجات والطلبات والمستندات.</p></div>
+<button id="refreshAdmin" class="primary">تحديث البيانات</button>
 </div>
-<div class="panel"><nav class="tabs" id="adminTabs">
-<button class="active" data-tab="aHome">الرئيسية</button><button data-tab="aOrgs">الجهات</button><button data-tab="aEmployees">الموظفون وربط الحسابات</button><button data-tab="aSalaries">المرتبات</button><button data-tab="aAllowances">العلاوات</button><button data-tab="aReleases">الإفراجات</button><button data-tab="aRequests">الطلبات</button><button data-tab="aDocuments">المستندات</button><button data-tab="aAudit">سجل التدقيق</button>
+<div id="adminMsg"></div>
+</div>
+<div class="grid">
+<div class="stat"><span>الجهات</span><strong id="nOrg">0</strong></div>
+<div class="stat"><span>الموظفون</span><strong id="nEmp">0</strong></div>
+<div class="stat"><span>المرتبات</span><strong id="nSal">0</strong></div>
+<div class="stat"><span>العلاوات</span><strong id="nAll">0</strong></div>
+<div class="stat"><span>الإفراجات</span><strong id="nRel">0</strong></div>
+<div class="stat"><span>الطلبات</span><strong id="nReq">0</strong></div>
+<div class="stat"><span>المواطنون</span><strong id="nCit">0</strong></div>
+</div>
+
+<div class="panel">
+<nav class="tabs" id="adminTabs">
+<button class="active" data-tab="aHome">الرئيسية</button>
+<button data-tab="aOrgs">الجهات</button>
+<button data-tab="aEmployees">الموظفون وربط الحسابات</button>
+<button data-tab="aSalaries">المرتبات</button>
+<button data-tab="aAllowances">العلاوات</button>
+<button data-tab="aReleases">الإفراجات</button>
+<button data-tab="aRequests">الطلبات</button>
+<button data-tab="aDocuments">المستندات</button>
+<button data-tab="aCitizens">حسابات المواطنين</button>
+<button data-tab="aAudit">سجل التدقيق</button>
 </nav>
-<section id="aHome" class="adminTab"><h3>مرحباً بك في لوحة الإدارة</h3><p class="muted">هذه نسخة تجريبية ببيانات اختبار. لا تستخدم بيانات مواطنين حقيقية قبل إجراء مراجعة أمنية مستقلة.</p></section>
-<section id="aOrgs" class="adminTab hidden"><h3>إدارة الجهات</h3><form id="orgForm" class="formgrid"><input name="name" placeholder="اسم الجهة" required><input name="organization_type" placeholder="نوع الجهة" required><button>إضافة جهة</button></form><div class="table-wrap"><table><thead><tr><th>الجهة</th><th>النوع</th></tr></thead><tbody id="orgRows"></tbody></table></div></section>
-<section id="aEmployees" class="adminTab hidden"><h3>إضافة موظف وربط حساب مواطن</h3><form id="empForm" class="formgrid"><input name="employee_number" placeholder="الرقم الوظيفي" required><input name="job_title" placeholder="المسمى الوظيفي"><input name="grade" placeholder="الدرجة"><select name="organization_id" id="empOrg" required></select><select name="profile_id" id="empProfile"><option value="">بدون ربط حساب حالياً</option></select><button>إضافة الموظف</button></form><div class="notice info">لربط حساب موجود، اختر حساب المواطن من القائمة. يجب أن يكون الحساب قد أنشأ ملفه الشخصي بالفعل.</div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>المسمى</th><th>الدرجة</th><th>الجهة</th><th>حساب المواطن</th></tr></thead><tbody id="empRows"></tbody></table></div></section>
-<section id="aSalaries" class="adminTab hidden"><h3>إضافة مرتب</h3><form id="salForm" class="formgrid"><select name="employee_id" id="salEmp" required></select><input name="month" type="number" min="1" max="12" placeholder="الشهر" required><input name="year" type="number" min="2020" max="2100" placeholder="السنة" required><input name="basic_salary" type="number" min="0" step=".01" placeholder="الأساسي" required><input name="allowances" type="number" min="0" step=".01" placeholder="العلاوات" value="0"><input name="deductions" type="number" min="0" step=".01" placeholder="الاستقطاعات" value="0"><button>إضافة مرتب</button></form><div class="table-wrap"><table><thead><tr><th>الموظف</th><th>الشهر</th><th>السنة</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="salRows"></tbody></table></div></section>
-<section id="aAllowances" class="adminTab hidden"><h3>إضافة علاوة</h3><form id="allForm" class="formgrid"><select name="employee_id" id="allEmp" required></select><input name="allowance_type" placeholder="نوع العلاوة" required><input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required><button>إضافة علاوة</button></form><div class="table-wrap"><table><thead><tr><th>الموظف</th><th>النوع</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody id="allRows"></tbody></table></div></section>
-<section id="aReleases" class="adminTab hidden"><h3>إضافة إفراج مالي</h3><form id="relForm" class="formgrid"><select name="organization_id" id="relOrg" required></select><input name="release_number" placeholder="رقم الإفراج"><input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required><input name="release_date" type="date"><input name="notes" placeholder="ملاحظات"><button>إضافة إفراج</button></form><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>الجهة</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody id="relRows"></tbody></table></div></section>
-<section id="aRequests" class="adminTab hidden"><h3>طلبات المواطنين</h3><div class="table-wrap"><table><thead><tr><th>النوع</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="reqRows"></tbody></table></div></section>
-<section id="aDocuments" class="adminTab hidden"><h3>مراجعة المستندات</h3><div class="table-wrap"><table><thead><tr><th>الملف</th><th>صاحب الحساب</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="docRowsAdmin"></tbody></table></div></section>
-<section id="aAudit" class="adminTab hidden"><h3>سجل التدقيق</h3><div class="table-wrap"><table><thead><tr><th>العملية</th><th>الجدول</th><th>رقم السجل</th><th>التاريخ</th></tr></thead><tbody id="auditRows"></tbody></table></div></section>
-</div></section>
 
+<section id="aHome" class="adminTab">
+<h3>مركز إدارة المنصة</h3>
+<p class="muted">اختر القسم المطلوب لإضافة السجلات أو تعديلها أو حذفها.</p>
+<div class="notice info">تغيير الأدوار وكلمات المرور الحساسة يبقى من إعدادات آمنة في الخادم.</div>
+</section>
 
+<section id="aOrgs" class="adminTab hidden">
+<div class="toolbar"><h3>إدارة الجهات</h3><input id="searchOrgs" placeholder="بحث عن جهة..."></div>
+<form id="orgForm" class="formgrid">
+<input name="name" placeholder="اسم الجهة" required>
+<input name="organization_type" placeholder="نوع الجهة" required>
+<button>إضافة جهة</button>
+</form>
+<div class="table-wrap"><table><thead><tr><th>الجهة</th><th>النوع</th><th>إجراءات</th></tr></thead><tbody id="orgRows"></tbody></table></div>
+</section>
+
+<section id="aEmployees" class="adminTab hidden">
+<div class="toolbar"><h3>إدارة الموظفين وربط الحسابات</h3><input id="searchEmployees" placeholder="بحث بالرقم أو الاسم..."></div>
+<form id="empForm" class="formgrid">
+<input name="employee_number" placeholder="الرقم الوظيفي الجديد" required>
+<input name="job_title" placeholder="المسمى الوظيفي">
+<input name="grade" placeholder="الدرجة">
+<select name="organization_id" id="empOrg" required></select>
+<select name="profile_id" id="empProfile"><option value="">بدون ربط حساب</option></select>
+<button>إضافة موظف</button>
+</form>
+<p class="muted">لربط موظف موجود بحساب مواطن، استخدم زر تعديل بجانب الموظف واختر الحساب.</p>
+<div class="table-wrap"><table><thead><tr><th>الرقم</th><th>المسمى</th><th>الدرجة</th><th>الجهة</th><th>حساب المواطن</th><th>إجراءات</th></tr></thead><tbody id="empRows"></tbody></table></div>
+</section>
+
+<section id="aSalaries" class="adminTab hidden">
+<h3>إدارة المرتبات</h3>
+<form id="salForm" class="formgrid">
+<select name="employee_id" id="salEmp" required></select>
+<input name="month" type="number" min="1" max="12" placeholder="الشهر" required>
+<input name="year" type="number" min="2020" max="2100" placeholder="السنة" required>
+<input name="basic_salary" type="number" min="0" step=".01" placeholder="الأساسي" required>
+<input name="allowances" type="number" min="0" step=".01" placeholder="العلاوات" value="0">
+<input name="deductions" type="number" min="0" step=".01" placeholder="الاستقطاعات" value="0">
+<select name="payment_status"><option value="pending">قيد الانتظار</option><option value="paid">تم الصرف</option></select>
+<button>إضافة مرتب</button>
+</form>
+<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>الشهر</th><th>السنة</th><th>الصافي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="salRows"></tbody></table></div>
+</section>
+
+<section id="aAllowances" class="adminTab hidden">
+<h3>إدارة العلاوات</h3>
+<form id="allForm" class="formgrid">
+<select name="employee_id" id="allEmp" required></select>
+<input name="allowance_type" placeholder="نوع العلاوة" required>
+<input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required>
+<select name="status"><option value="pending">قيد الانتظار</option><option value="approved">مقبولة</option><option value="paid">تم الصرف</option></select>
+<button>إضافة علاوة</button>
+</form>
+<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>النوع</th><th>القيمة</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="allRows"></tbody></table></div>
+</section>
+
+<section id="aReleases" class="adminTab hidden">
+<h3>إدارة الإفراجات</h3>
+<form id="relForm" class="formgrid">
+<select name="organization_id" id="relOrg" required></select>
+<input name="release_number" placeholder="رقم الإفراج">
+<input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required>
+<input name="release_date" type="date">
+<input name="notes" placeholder="ملاحظات">
+<select name="status"><option value="pending">قيد الانتظار</option><option value="approved">معتمد</option><option value="paid">تم الصرف</option></select>
+<button>إضافة إفراج</button>
+</form>
+<div class="table-wrap"><table><thead><tr><th>الرقم</th><th>الجهة</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="relRows"></tbody></table></div>
+</section>
+
+<section id="aRequests" class="adminTab hidden">
+<h3>طلبات المواطنين</h3>
+<div class="table-wrap"><table><thead><tr><th>المواطن</th><th>النوع</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th><th>تحديث الحالة</th></tr></thead><tbody id="reqRows"></tbody></table></div>
+</section>
+
+<section id="aDocuments" class="adminTab hidden">
+<h3>مراجعة المستندات</h3>
+<div class="table-wrap"><table><thead><tr><th>الملف</th><th>صاحب الحساب</th><th>الحالة</th><th>التاريخ</th><th>تحديث المراجعة</th><th>فتح الملف</th></tr></thead><tbody id="docRows"></tbody></table></div>
+</section>
+
+<section id="aCitizens" class="adminTab hidden">
+<h3>حسابات المواطنين</h3>
+<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الدور</th><th>الجهة</th><th>معرّف الحساب</th></tr></thead><tbody id="citRows"></tbody></table></div>
+</section>
+
+<section id="aAudit" class="adminTab hidden">
+<h3>سجل التدقيق</h3>
+<div class="table-wrap"><table><thead><tr><th>العملية</th><th>الجدول</th><th>رقم السجل</th><th>التاريخ</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+</section>
+</div>
+</section>
 <section id="citizen" class="hidden">
-<div class="panel"><h2>بوابة المواطن</h2><p class="muted">تابع خدماتك وطلباتك ومستنداتك.</p><div id="citizenMsg"></div></div>
-<div class="grid"><div class="stat"><span>المرتبات</span><strong id="cNSal">0</strong></div><div class="stat"><span>العلاوات</span><strong id="cNAll">0</strong></div><div class="stat"><span>الطلبات</span><strong id="cNReq">0</strong></div><div class="stat"><span>المستندات</span><strong id="cNDoc">0</strong></div></div>
-<div class="panel"><nav class="tabs" id="citizenTabs"><button class="active" data-tab="cHome">الرئيسية</button><button data-tab="cProfile">ملفي الشخصي</button><button data-tab="cSalary">كشف المرتب</button><button data-tab="cAllowance">العلاوات</button><button data-tab="cRelease">الإفراجات</button><button data-tab="cRequests">طلباتي</button><button data-tab="cDocs">مستنداتي ورفع الملفات</button><button data-tab="cNotices">الإشعارات</button></nav>
-<section id="cHome" class="citizenTab"><h3>الخدمات الإلكترونية</h3><p class="muted">تظهر البيانات الوظيفية بعد ربط حسابك بسجل الموظف من قبل الجهة المختصة.</p></section>
-<section id="cProfile" class="citizenTab hidden"><h3>الملف الشخصي</h3><form id="profileForm" class="formgrid"><input id="pName" placeholder="الاسم الكامل" required><input id="pPhone" placeholder="رقم الهاتف"><input id="pEmail" disabled><button>حفظ البيانات</button></form></section>
-<section id="cSalary" class="citizenTab hidden"><div class="toolbar"><h3>كشف المرتب</h3><button id="pdfBtn" class="primary">استخراج كشف PDF</button></div><div class="table-wrap"><table><thead><tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="cSalRows"></tbody></table></div></section>
-<section id="cAllowance" class="citizenTab hidden"><h3>العلاوات</h3><div class="table-wrap"><table><thead><tr><th>النوع</th><th>القيمة</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="cAllRows"></tbody></table></div></section>
-<section id="cRelease" class="citizenTab hidden"><h3>الإفراجات المرتبطة بجهتك</h3><div class="table-wrap"><table><thead><tr><th>رقم الإفراج</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="cRelRows"></tbody></table></div></section>
-<section id="cRequests" class="citizenTab hidden"><h3>تقديم طلب جديد</h3><form id="requestForm" class="formgrid"><select name="request_type" required><option value="">نوع الطلب</option><option>استفسار مالي</option><option>مراجعة مرتب</option><option>طلب علاوة</option><option>تحديث بيانات</option><option>طلب مستند</option><option>طلب آخر</option></select><textarea name="description" placeholder="تفاصيل الطلب"></textarea><button>إرسال الطلب</button></form><div class="table-wrap"><table><thead><tr><th>النوع</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="cReqRows"></tbody></table></div></section>
-<section id="cDocs" class="citizenTab hidden"><h3>رفع مستند إلكتروني</h3><p class="muted">ارفع مستنداً مطلوباً بصيغة PDF أو صورة. الحد الأقصى 8 ميغابايت.</p><form id="uploadForm" class="formgrid"><input name="file" id="docFile" type="file" accept=".pdf,.png,.jpg,.jpeg" required><button>رفع المستند</button></form><div class="table-wrap"><table><thead><tr><th>اسم الملف</th><th>حالة المراجعة</th><th>تاريخ الإضافة</th></tr></thead><tbody id="cDocRows"></tbody></table></div></section>
-<section id="cNotices" class="citizenTab hidden"><h3>الإشعارات</h3><div id="noticeList"></div></section>
-</div></section>
-</main><footer>منصة المالية الرقمية الليبية — نموذج تجريبي ببيانات وهمية</footer>
+<div class="panel">
+<h2>بوابة المواطن</h2>
+<p class="muted">تابع خدماتك وطلباتك ومستنداتك.</p>
+<div id="citizenMsg"></div>
+</div>
+<div class="grid">
+<div class="stat"><span>المرتبات</span><strong id="cNSal">0</strong></div>
+<div class="stat"><span>العلاوات</span><strong id="cNAll">0</strong></div>
+<div class="stat"><span>الطلبات</span><strong id="cNReq">0</strong></div>
+<div class="stat"><span>المستندات</span><strong id="cNDoc">0</strong></div>
+</div>
+<div class="panel">
+<nav class="tabs" id="citizenTabs">
+<button class="active" data-tab="cHome">الرئيسية</button>
+<button data-tab="cProfile">ملفي الشخصي</button>
+<button data-tab="cSalary">كشف المرتب</button>
+<button data-tab="cAllowance">العلاوات</button>
+<button data-tab="cRelease">الإفراجات</button>
+<button data-tab="cRequests">طلباتي</button>
+<button data-tab="cDocs">مستنداتي</button>
+<button data-tab="cNotices">الإشعارات</button>
+</nav>
+
+<section id="cHome" class="citizenTab">
+<h3>الخدمات الإلكترونية</h3>
+<p class="muted">تظهر البيانات الوظيفية بعد ربط حسابك بسجل الموظف من قبل الجهة المختصة.</p>
+</section>
+
+<section id="cProfile" class="citizenTab hidden">
+<h3>الملف الشخصي</h3>
+<form id="profileForm" class="formgrid">
+<input id="pName" placeholder="الاسم الكامل" required>
+<input id="pPhone" placeholder="رقم الهاتف">
+<input id="pEmail" disabled>
+<button>حفظ البيانات</button>
+</form>
+</section>
+
+<section id="cSalary" class="citizenTab hidden">
+<div class="toolbar"><h3>كشف المرتب</h3><button id="pdfBtn" class="primary">طباعة / حفظ PDF</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead>
+<tbody id="cSalRows"></tbody>
+</table></div>
+</section>
+
+<section id="cAllowance" class="citizenTab hidden">
+<h3>العلاوات</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>النوع</th><th>القيمة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+<tbody id="cAllRows"></tbody>
+</table></div>
+</section>
+
+<section id="cRelease" class="citizenTab hidden">
+<h3>الإفراجات</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>رقم الإفراج</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+<tbody id="cRelRows"></tbody>
+</table></div>
+</section>
+
+<section id="cRequests" class="citizenTab hidden">
+<h3>تقديم طلب جديد</h3>
+<form id="requestForm" class="formgrid">
+<select name="request_type" required>
+<option value="">نوع الطلب</option>
+<option>استفسار مالي</option>
+<option>مراجعة مرتب</option>
+<option>طلب علاوة</option>
+<option>تحديث بيانات</option>
+<option>طلب مستند</option>
+<option>طلب آخر</option>
+</select>
+<textarea name="description" placeholder="تفاصيل الطلب"></textarea>
+<button>إرسال الطلب</button>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>النوع</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+<tbody id="cReqRows"></tbody>
+</table></div>
+</section>
+
+<section id="cDocs" class="citizenTab hidden">
+<h3>رفع مستند إلكتروني</h3>
+<p class="muted">PDF أو PNG أو JPG، الحد الأقصى 8 ميغابايت.</p>
+<form id="uploadForm" class="formgrid">
+<input id="docFile" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+<button>رفع المستند</button>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>اسم الملف</th><th>حالة المراجعة</th><th>التاريخ</th><th>عرض</th></tr></thead>
+<tbody id="cDocRows"></tbody>
+</table></div>
+</section>
+
+<section id="cNotices" class="citizenTab hidden">
+<h3>الإشعارات</h3>
+<div id="noticeList"></div>
+</section>
+</div>
+</section>
+</main>
+
+<div id="editModal" class="modal hidden">
+<div class="modalbox">
+<div class="toolbar">
+<h3 id="modalTitle">تعديل سجل</h3>
+<button class="secondary" id="closeModal">إغلاق</button>
+</div>
+<form id="editForm">
+<div id="editFields" class="modalgrid"></div>
+<div class="actions" style="margin-top:15px">
+<button class="primary">حفظ التعديلات</button>
+</div>
+</form>
+</div>
+</div>
+
+<footer>منصة المالية الرقمية الليبية — نموذج تجريبي ببيانات وهمية</footer>
+
 <script>
 const SUPABASE_URL="https://noiqgmlkkaxdinawylgs.supabase.co";
 const SUPABASE_KEY="sb_publishable_Fn73hyGWfdZqXZZcngxcfA_dIScW4g9";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
 const fmt=v=>Number(v||0).toLocaleString("ar-LY",{maximumFractionDigits:2});
-let user=null,profile=null,orgs=[],employees=[],citizen={s:[],a:[],r:[],q:[],d:[],n:[]},adminBusy=false;
-function msg(id,t,type="info"){let e=$(id);e.className="notice "+type;e.textContent=t}
-function clear(id){let e=$(id);e.textContent="";e.className=""}
-function rows(id,html,n=4){$(id).innerHTML=html||`<tr><td colspan="${n}" class="empty">لا توجد بيانات</td></tr>`}
-async function getRows(table,order="created_at"){let q=db.from(table).select("*").limit(300);if(order)q=q.order(order,{ascending:false});let {data,error}=await q;if(error)throw error;return data||[]}
-function orgLabel(id){return orgs.find(x=>x.id===id)?.name||"—"}
-function empLabel(id){return employees.find(x=>x.id===id)?.employee_number||"—"}
-function fill(id,list,label){$(id).innerHTML='<option value="">اختر</option>'+list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join("")}
-function showAuth(t=""){["admin","citizen","userArea"].forEach(x=>$(x).classList.add("hidden"));$("auth").classList.remove("hidden");if(t)msg("authMsg",t,"err")}
-$("toggleAuth").onclick=()=>{let s=$("signupForm").classList.toggle("hidden");$("loginForm").classList.toggle("hidden",s);$("authTitle").textContent=s?"إنشاء حساب مواطن":"تسجيل الدخول";$("toggleAuth").textContent=s?"العودة لتسجيل الدخول":"إنشاء حساب مواطن جديد";clear("authMsg")};
-$("loginForm").onsubmit=async e=>{e.preventDefault();let {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg","تعذر الدخول: "+error.message,"err")};
-$("signupForm").onsubmit=async e=>{e.preventDefault();let {data,error}=await db.auth.signUp({email:$("newEmail").value.trim(),password:$("newPassword").value,options:{data:{full_name:$("newName").value.trim()}}});if(error)msg("authMsg",error.message,"err");else msg("authMsg",data.session?"تم إنشاء الحساب.":"تم إنشاء الحساب؛ تحقق من بريدك لتأكيده ثم سجّل الدخول.","ok")};
-$("logout").onclick=async()=>{await db.auth.signOut();showAuth("تم تسجيل الخروج.")};
-async function sessionStart(session){if(!session){user=null;profile=null;showAuth();return}user=session.user;let {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error||!data){await db.auth.signOut();showAuth("لم يتم العثور على ملف المستخدم: "+(error?.message||"لا يوجد سجل"));return}profile=data;$("auth").classList.add("hidden");$("userArea").classList.remove("hidden");$("userName").textContent=data.full_name||user.email;if(["super_admin","ministry_admin","entity_admin"].includes(data.role)){ $("admin").classList.remove("hidden");$("citizen").classList.add("hidden");await loadAdmin()}else if(data.role==="citizen"){$("citizen").classList.remove("hidden");$("admin").classList.add("hidden");await loadCitizen()}else{await db.auth.signOut();showAuth("صلاحية الحساب غير معروفة.")}}
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){showAuth();return}if(session&&["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event))Promise.resolve().then(()=>sessionStart(session))});
-(async()=>{let {data}=await db.auth.getSession();await sessionStart(data.session)})();
+const date=v=>v?String(v).slice(0,10):"—";
 
-async function loadAdmin(){if(adminBusy)return;adminBusy=true;try{
-let [o,e,s,a,r,q,profiles,docs,audit]=await Promise.all([getRows("organizations"),getRows("employees"),getRows("salary_records"),getRows("allowances"),getRows("financial_releases"),getRows("citizen_requests"),getRows("profiles"),getRows("documents"),getRows("audit_logs")]);
-orgs=o;employees=e;window.adminProfiles=profiles;
-$("nOrg").textContent=o.length;$("nEmp").textContent=e.length;$("nSal").textContent=s.length;$("nAll").textContent=a.length;$("nRel").textContent=r.length;$("nReq").textContent=q.length;
-fill("empOrg",o,x=>x.name);fill("relOrg",o,x=>x.name);fill("salEmp",e,x=>x.employee_number);fill("allEmp",e,x=>x.employee_number);
-$("empProfile").innerHTML='<option value="">بدون ربط حساب</option>'+profiles.filter(p=>p.role==="citizen").map(p=>`<option value="${esc(p.id)}">${esc(p.full_name)} — ${esc(p.phone||"بدون هاتف")}</option>`).join("");
-rows("orgRows",o.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.organization_type)}</td></tr>`).join(""),2);
-rows("empRows",e.map(x=>`<tr><td>${esc(x.employee_number)}</td><td>${esc(x.job_title)}</td><td>${esc(x.grade)}</td><td>${esc(orgLabel(x.organization_id))}</td><td>${esc(profiles.find(p=>p.id===x.profile_id)?.full_name||"غير مربوط")}</td></tr>`).join(""),5);
-rows("salRows",s.map(x=>`<tr><td>${esc(empLabel(x.employee_id))}</td><td>${esc(x.month)}</td><td>${esc(x.year)}</td><td>${fmt(x.net_salary)}</td><td>${esc(x.payment_status)}</td></tr>`).join(""),5);
-rows("allRows",a.map(x=>`<tr><td>${esc(empLabel(x.employee_id))}</td><td>${esc(x.allowance_type)}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join(""),4);
-rows("relRows",r.map(x=>`<tr><td>${esc(x.release_number)}</td><td>${esc(orgLabel(x.organization_id))}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join(""),4);
-rows("reqRows",q.map(x=>`<tr><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td><td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td><button class="small review" data-id="${esc(x.id)}" data-status="under_review">مراجعة</button> <button class="small success review" data-id="${esc(x.id)}" data-status="completed">مكتمل</button></td></tr>`).join(""),5);
-rows("docRowsAdmin",docs.map(x=>`<tr><td>${esc(x.file_name)}</td><td>${esc(profiles.find(p=>p.id===x.profile_id)?.full_name||"مواطن")}</td><td>${esc(x.review_status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td><button class="small reviewDoc" data-id="${esc(x.id)}" data-status="approved">قبول</button> <button class="small danger reviewDoc" data-id="${esc(x.id)}" data-status="rejected">رفض</button></td></tr>`).join(""),5);
-rows("auditRows",audit.map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.table_name)}</td><td>${esc(x.record_id)}</td><td>${esc((x.created_at||"").replace("T"," ").slice(0,19))}</td></tr>`).join(""),4);
-clear("adminMsg");
-}catch(err){msg("adminMsg","خطأ تحميل بيانات الإدارة: "+err.message,"err")}finally{adminBusy=false}}
-async function formInsert(formId,table,mapper){$(formId).onsubmit=async e=>{e.preventDefault();let form=e.currentTarget,btn=form.querySelector("button");btn.disabled=true;try{let raw=Object.fromEntries(new FormData(form));let {error}=await db.from(table).insert(mapper(raw));if(error)throw error;form.reset();await loadAdmin();msg("adminMsg","تمت الإضافة بنجاح.","ok")}catch(err){msg("adminMsg","تعذر الحفظ: "+err.message,"err")}finally{btn.disabled=false}}}
-formInsert("orgForm","organizations",d=>({name:d.name.trim(),organization_type:d.organization_type.trim()}));
-formInsert("empForm","employees",d=>({employee_number:d.employee_number.trim(),job_title:d.job_title||null,grade:d.grade||null,organization_id:d.organization_id,profile_id:d.profile_id||null}));
-formInsert("salForm","salary_records",d=>({employee_id:d.employee_id,month:+d.month,year:+d.year,basic_salary:+d.basic_salary,allowances:+d.allowances,deductions:+d.deductions,payment_status:"pending"}));
-formInsert("allForm","allowances",d=>({employee_id:d.employee_id,allowance_type:d.allowance_type,amount:+d.amount,status:"pending"}));
-formInsert("relForm","financial_releases",d=>({organization_id:d.organization_id,release_number:d.release_number||null,amount:+d.amount,release_date:d.release_date||null,notes:d.notes||null,status:"pending"}));
-$("reqRows").onclick=async e=>{let b=e.target.closest(".review");if(!b)return;let {error}=await db.from("citizen_requests").update({status:b.dataset.status}).eq("id",b.dataset.id);if(error)msg("adminMsg",error.message,"err");else await loadAdmin()};
-$("docRowsAdmin").onclick=async e=>{let b=e.target.closest(".reviewDoc");if(!b)return;let {error}=await db.from("documents").update({review_status:b.dataset.status}).eq("id",b.dataset.id);if(error)msg("adminMsg",error.message,"err");else await loadAdmin()};
-$("refreshAdmin").onclick=loadAdmin;
+const statusLabel=v=>({
+pending:"قيد الانتظار",
+submitted:"تم الإرسال",
+under_review:"قيد المراجعة",
+approved:"مقبول",
+rejected:"مرفوض",
+paid:"تم الصرف",
+completed:"مكتمل"
+}[v]||v||"—");
 
-async function loadCitizen(){try{
-let [s,a,r,q,d,n]=await Promise.all([getRows("salary_records"),getRows("allowances"),getRows("financial_releases"),getRows("citizen_requests"),getRows("documents"),getRows("notifications")]);
-citizen={s,a,r,q,d,n};$("cNSal").textContent=s.length;$("cNAll").textContent=a.length;$("cNReq").textContent=q.length;$("cNDoc").textContent=d.length;
-$("pName").value=profile.full_name||"";$("pPhone").value=profile.phone||"";$("pEmail").value=user.email||"";
-rows("cSalRows",s.map(x=>`<tr><td>${x.month}</td><td>${x.year}</td><td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td><td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td><td>${esc(x.payment_status)}</td></tr>`).join(""),7);
-rows("cAllRows",a.map(x=>`<tr><td>${esc(x.allowance_type)}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),4);
-rows("cRelRows",r.map(x=>`<tr><td>${esc(x.release_number)}</td><td>${fmt(x.amount)}</td><td>${esc(x.release_date)}</td><td>${esc(x.status)}</td></tr>`).join(""),4);
-rows("cReqRows",q.map(x=>`<tr><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td><td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),4);
-rows("cDocRows",d.map(x=>`<tr><td>${esc(x.file_name)}</td><td>${esc(x.review_status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),3);
-$("noticeList").innerHTML=n.map(x=>`<div class="notice info"><b>${esc(x.title)}</b><br>${esc(x.body)}<br><small>${esc((x.created_at||"").slice(0,16).replace("T"," "))}</small></div>`).join("")||'<p class="muted">لا توجد إشعارات حالياً.</p>';
-if(!s.length)msg("citizenMsg","حسابك نشط. لا توجد مرتبات مرتبطة به بعد؛ على المدير ربط حسابك بسجل الموظف.","info");else clear("citizenMsg");
-}catch(err){msg("citizenMsg","تعذر تحميل بياناتك: "+err.message,"err")}}
-$("profileForm").onsubmit=async e=>{e.preventDefault();let full_name=$("pName").value.trim(),phone=$("pPhone").value.trim();let {error}=await db.from("profiles").update({full_name,phone}).eq("id",user.id);if(error)msg("citizenMsg",error.message,"err");else{profile.full_name=full_name;profile.phone=phone;$("userName").textContent=full_name;msg("citizenMsg","تم تحديث الملف الشخصي.","ok")}};
-$("requestForm").onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget));let {error}=await db.from("citizen_requests").insert({profile_id:user.id,request_type:d.request_type,description:d.description||null,status:"submitted"});if(error)msg("citizenMsg","تعذر إرسال الطلب: "+error.message,"err");else{e.currentTarget.reset();await loadCitizen();msg("citizenMsg","تم إرسال الطلب بنجاح.","ok")}};
-$("uploadForm").onsubmit=async e=>{e.preventDefault();let file=$("docFile").files[0];if(!file)return;if(file.size>8*1024*1024){msg("citizenMsg","حجم الملف يتجاوز 8 ميغابايت.","err");return}let allowed=["application/pdf","image/png","image/jpeg"];if(!allowed.includes(file.type)){msg("citizenMsg","يسمح فقط بملفات PDF وPNG وJPG.","err");return}let btn=e.currentTarget.querySelector("button");btn.disabled=true;try{let safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");let path=user.id+"/"+crypto.randomUUID()+"_"+safe;let up=await db.storage.from("citizen-documents").upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;let ins=await db.from("documents").insert({profile_id:user.id,file_name:file.name,storage_path:path,review_status:"pending"});if(ins.error){await db.storage.from("citizen-documents").remove([path]);throw ins.error}e.currentTarget.reset();await loadCitizen();msg("citizenMsg","تم رفع المستند وإرساله للمراجعة.","ok")}catch(err){msg("citizenMsg","تعذر رفع المستند: "+err.message,"err")}finally{btn.disabled=false}};
-$("pdfBtn").onclick=()=>{if(!citizen.s.length){msg("citizenMsg","لا توجد مرتبات مرتبطة بحسابك لإصدار كشف.","info");return}const lines=citizen.s.map(x=>`<tr><td>${esc(x.month)}</td><td>${esc(x.year)}</td><td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td><td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td><td>${esc(x.payment_status)}</td></tr>`).join("");const w=window.open("","_blank");if(!w){msg("citizenMsg","اسمح بفتح النوافذ المنبثقة لإصدار الكشف.","err");return}w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>كشف المرتب</title><style>body{font-family:Tahoma,Arial;padding:30px;color:#17243b}h2{text-align:center}p{line-height:1.8}table{width:100%;border-collapse:collapse;margin-top:25px}th,td{border:1px solid #bbb;padding:10px;text-align:right;font-size:12px}th{background:#eee}@media print{button{display:none}}</style><h2>منصة المالية الرقمية الليبية</h2><h3>كشف المرتب الإلكتروني</h3><p>اسم المواطن: ${esc(profile.full_name)}<br>البريد الإلكتروني: ${esc(user.email)}<br>تاريخ الإصدار: ${new Date().toLocaleDateString("ar-LY")}</p><table><thead><tr><th>الشهر</th><th>السنة</th><th>المرتب الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody>${lines}</tbody></table><p>هذا كشف صادر من نسخة تجريبية للمنصة.</p><button onclick="window.print()">طباعة / حفظ PDF</button></html>`);w.document.close()};
-function tabs(container,selector){$(container).querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{$(container).querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(selector).forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden")})}
-tabs("adminTabs",".adminTab");tabs("citizenTabs",".citizenTab");
-</script></body></html>
-// تحديث حالة طلب المواطن من لوحة الإدارة
-$("reqRows").addEventListener("change",async e=>{
-  const select=e.target.closest("select[data-request]");
-  if(!select || !select.value)return;
-  select.disabled=true;
-  const {error}=await db.from("citizen_requests")
-    .update({status:select.value})
-    .eq("id",select.dataset.request);
-  if(error){
-    message("adminMsg",error.message,"err");
-  }else{
-    message("adminMsg","تم تحديث حالة الطلب وإرسال إشعار للمواطن","ok");
-    await loadAdmin();
-  }
-});
+let user=null;
+let profile=null;
+let orgs=[];
+let employees=[];
+let profiles=[];
+let adminData={};
+let citizen={s:[],a:[],r:[],q:[],d:[],n:[]};
+let editing=null;
 
-// مراجعة مستند المواطن
-$("docRowsAdmin").addEventListener("change",async e=>{
-  const select=e.target.closest("select[data-document]");
-  if(!select || !select.value)return;
-  select.disabled=true;
-  const {error}=await db.from("documents")
-    .update({review_status:select.value})
-    .eq("id",select.dataset.document);
-  if(error){
-    message("adminMsg",error.message,"err");
-  }else{
-    message("adminMsg","تم تحديث حالة المستند","ok");
-    await loadAdmin();
-  }
-});
-
-$("refreshAdmin").addEventListener("click",loadAdmin);
-
-async function loadCitizen(){
-  try{
-    message("citizenMsg","جارٍ تحميل بياناتك...");
-    const [salaries,allowances,releases,requests,documents,notifications]=await Promise.all([
-      getRows("salary_records"),
-      getRows("allowances"),
-      getRows("financial_releases"),
-      getRows("citizen_requests"),
-      getRows("documents"),
-      getRows("notifications")
-    ]);
-
-    citizenCache={salaries,allowances,releases,requests,documents,notifications};
-
-    $("cSalaryCount").textContent=salaries.length;
-    $("cAllowanceCount").textContent=allowances.length;
-    $("cRequestCount").textContent=requests.length;
-    $("cNotificationCount").textContent=notifications.filter(x=>!x.is_read).length;
-
-    $("cSalaryRows").innerHTML=rowsHTML(salaries,x=>`
-      <tr>
-        <td>${esc(x.month)}</td>
-        <td>${esc(x.year)}</td>
-        <td>${money(x.basic_salary)}</td>
-        <td>${money(x.allowances)}</td>
-        <td>${money(x.deductions)}</td>
-        <td><strong>${money(x.net_salary)}</strong></td>
-        <td>${esc(statusText(x.payment_status))}</td>
-      </tr>`);
-
-    $("cAllowanceRows").innerHTML=rowsHTML(allowances,x=>`
-      <tr>
-        <td>${esc(x.allowance_type)}</td>
-        <td>${money(x.amount)}</td>
-        <td>${esc(statusText(x.status))}</td>
-        <td>${dateText(x.created_at)}</td>
-      </tr>`);
-
-    $("cReleaseRows").innerHTML=rowsHTML(releases,x=>`
-      <tr>
-        <td>${esc(x.release_number||"—")}</td>
-        <td>${money(x.amount)}</td>
-        <td>${dateText(x.release_date)}</td>
-        <td>${esc(statusText(x.status))}</td>
-      </tr>`);
-
-    $("cRequestRows").innerHTML=rowsHTML(requests,x=>`
-      <tr>
-        <td>${esc(x.request_type)}</td>
-        <td>${esc(x.description)}</td>
-        <td>${esc(statusText(x.status))}</td>
-        <td>${dateText(x.created_at)}</td>
-      </tr>`);
-
-    $("cDocumentRows").innerHTML=rowsHTML(documents,x=>`
-      <tr>
-        <td>${esc(x.file_name)}</td>
-        <td>${esc(statusText(x.review_status))}</td>
-        <td>${dateText(x.created_at)}</td>
-        <td><button class="small primary" data-open-doc="${esc(x.id)}">عرض</button></td>
-      </tr>`);
-
-    $("notificationRows").innerHTML=notifications.length
-      ? notifications.map(x=>`
-        <div class="panel">
-          <strong>${esc(x.title)}</strong>
-          <p>${esc(x.body)}</p>
-          <span class="muted">${dateText(x.created_at)}</span>
-          ${x.is_read?"":`<button class="small secondary" data-read-notice="${esc(x.id)}">تحديد كمقروء</button>`}
-        </div>`).join("")
-      : `<p class="empty">لا توجد إشعارات حالياً</p>`;
-
-    message("citizenMsg","تم تحميل بياناتك بنجاح","ok");
-  }catch(e){
-    message("citizenMsg","تعذر تحميل البيانات: "+e.message,"err");
-  }
+function msg(id,t,type="info"){
+const e=$(id);
+e.className="notice "+type;
+e.textContent=t;
 }
 
-// تقديم طلب جديد
-$("requestForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const values=formObject(e.target);
-  const {error}=await db.from("citizen_requests").insert({
-    profile_id:currentUser.id,
-    request_type:values.request_type,
-    description:values.description||"",
-    status:"submitted"
-  });
-  if(error){
-    message("citizenMsg",error.message,"err");
-    return;
-  }
-  e.target.reset();
-  message("citizenMsg","تم إرسال طلبك بنجاح","ok");
-  await loadCitizen();
+function clear(id){
+$(id).textContent="";
+$(id).className="";
+}
+
+function rows(id,html,n=4){
+$(id).innerHTML=html||`<tr><td colspan="${n}" class="empty">لا توجد بيانات</td></tr>`;
+}
+
+async function getRows(table){
+const {data,error}=await db.from(table).select("*").limit(500);
+if(error)throw error;
+return data||[];
+}
+
+function fill(id,list,label){
+$(id).innerHTML='<option value="">اختر</option>'+
+list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join("");
+}
+
+function orgLabel(id){
+return orgs.find(x=>x.id===id)?.name||"—";
+}
+
+function empLabel(id){
+return employees.find(x=>x.id===id)?.employee_number||"—";
+}
+
+function showAuth(t=""){
+["admin","citizen","userArea"].forEach(x=>$(x).classList.add("hidden"));
+$("auth").classList.remove("hidden");
+if(t)msg("authMsg",t,"err");
+}
+
+$("toggleAuth").onclick=()=>{
+let s=$("signupForm").classList.toggle("hidden");
+$("loginForm").classList.toggle("hidden",s);
+$("authTitle").textContent=s?"إنشاء حساب مواطن":"تسجيل الدخول";
+$("toggleAuth").textContent=s?"العودة لتسجيل الدخول":"إنشاء حساب مواطن جديد";
+clear("authMsg");
+};
+
+$("loginForm").onsubmit=async e=>{
+e.preventDefault();
+let {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
 });
+if(error)msg("authMsg","تعذر الدخول: "+error.message,"err");
+};
 
-// رفع المستندات إلى مساحة التخزين
-$("documentForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const file=$("documentFile").files[0];
-  if(!file)return;
-
-  const allowed=["application/pdf","image/png","image/jpeg"];
-  if(!allowed.includes(file.type)){
-    message("citizenMsg","نوع الملف غير مسموح. اختر PDF أو PNG أو JPG.","err");
-    return;
-  }
-  if(file.size>8*1024*1024){
-    message("citizenMsg","حجم الملف أكبر من 8 ميغابايت.","err");
-    return;
-  }
-
-  const btn=e.target.querySelector("button");
-  btn.disabled=true;
-  message("citizenMsg","جارٍ رفع المستند...");
-
-  try{
-    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const path=currentUser.id+"/"+Date.now()+"_"+safeName;
-
-    const upload=await db.storage.from("citizen-documents").upload(path,file,{
-      upsert:false,
-      contentType:file.type
-    });
-    if(upload.error)throw upload.error;
-
-    const {error}=await db.from("documents").insert({
-      profile_id:currentUser.id,
-      file_name:file.name,
-      storage_path:path,
-      review_status:"pending"
-    });
-    if(error)throw error;
-
-    e.target.reset();
-    message("citizenMsg","تم رفع المستند بنجاح","ok");
-    await loadCitizen();
-  }catch(err){
-    message("citizenMsg","تعذر رفع المستند: "+err.message,"err");
-  }finally{
-    btn.disabled=false;
-  }
+$("signupForm").onsubmit=async e=>{
+e.preventDefault();
+let {data,error}=await db.auth.signUp({
+email:$("newEmail").value.trim(),
+password:$("newPassword").value,
+options:{data:{full_name:$("newName").value.trim()}}
 });
+if(error)msg("authMsg",error.message,"err");
+else msg("authMsg",data.session?"تم إنشاء الحساب.":"تم إنشاء الحساب؛ تحقق من بريدك لتأكيده ثم سجّل الدخول.","ok");
+};
 
-// عرض مستند مرفوع
-$("cDocumentRows").addEventListener("click",async e=>{
-  const btn=e.target.closest("button[data-open-doc]");
-  if(!btn)return;
+$("logout").onclick=async()=>{
+await db.auth.signOut();
+showAuth("تم تسجيل الخروج.");
+};
 
-  const doc=citizenCache.documents.find(x=>x.id===btn.dataset.openDoc);
-  if(!doc)return;
+async function sessionStart(session){
+if(!session){
+user=null;
+profile=null;
+showAuth();
+return;
+}
+user=session.user;
+let {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+if(error||!data){
+await db.auth.signOut();
+showAuth("تعذر تحميل ملف المستخدم: "+(error?.message||"لا يوجد سجل"));
+return;
+}
+profile=data;
+$("auth").classList.add("hidden");
+$("userArea").classList.remove("hidden");
+$("userName").textContent=data.full_name||user.email;
+if(["super_admin","ministry_admin","entity_admin"].includes(data.role)){
+$("admin").classList.remove("hidden");
+$("citizen").classList.add("hidden");
+await loadAdmin();
+}else{
+$("citizen").classList.remove("hidden");
+$("admin").classList.add("hidden");
+await loadCitizen();
+}
+}
 
-  const {data,error}=await db.storage
-    .from("citizen-documents")
-    .createSignedUrl(doc.storage_path,60);
-
-  if(error){
-    message("citizenMsg",error.message,"err");
-    return;
-  }
-  window.open(data.signedUrl,"_blank","noopener");
-});
-
-// تحديد الإشعار كمقروء
-$("notificationRows").addEventListener("click",async e=>{
-  const btn=e.target.closest("button[data-read-notice]");
-  if(!btn)return;
-
-  const {error}=await db.from("notifications")
-    .update({is_read:true})
-    .eq("id",btn.dataset.readNotice);
-
-  if(error){
-    message("citizenMsg",error.message,"err");
-  }else{
-    await loadCitizen();
-  }
-});
-
-// طباعة كشف المرتب أو حفظه PDF
-$("salaryPrint").addEventListener("click",()=>{
-  const list=citizenCache.salaries||[];
-  const content=list.map(x=>`
-    <tr>
-      <td>${esc(x.month)}</td>
-      <td>${esc(x.year)}</td>
-      <td>${money(x.basic_salary)}</td>
-      <td>${money(x.allowances)}</td>
-      <td>${money(x.deductions)}</td>
-      <td>${money(x.net_salary)}</td>
-      <td>${esc(statusText(x.payment_status))}</td>
-    </tr>`).join("");
-
-  const win=window.open("","_blank");
-  if(!win){
-    message("citizenMsg","اسمح بفتح النوافذ المنبثقة لطباعة الكشف","err");
-    return;
-  }
-
-  win.document.write(`
-    <!doctype html>
-    <html lang="ar" dir="rtl">
-    <head>
-    <meta charset="utf-8">
-    <title>كشف المرتب</title>
-    <style>
-      body{font-family:Tahoma,Arial;padding:25px;color:#18253b}
-      h2{text-align:center}
-      p{text-align:center}
-      table{width:100%;border-collapse:collapse;margin-top:25px}
-      th,td{border:1px solid #ccc;padding:10px;text-align:center;font-size:12px}
-      th{background:#eee}
-    </style>
-    </head>
-    <body>
-      <h2>منصة المالية الرقمية الليبية</h2>
-      <p>كشف المرتب الإلكتروني</p>
-      <p>اسم المواطن: ${esc(currentProfile.full_name)}</p>
-      <table>
-        <thead><tr>
-          <th>الشهر</th><th>السنة</th><th>الأساسي</th>
-          <th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th>
-        </tr></thead>
-        <tbody>${content||'<tr><td colspan="7">لا توجد بيانات</td></tr>'}</tbody>
-      </table>
-      <p>هذا كشف صادر من نسخة تجريبية للمنصة.</p>
-      <script>window.onload=()=>window.print();<\/script>
-    </body>
-    </html>
-  `);
-  win.document.close();
-});
-
-// تشغيل الجلسة عند فتح الموقع
 db.auth.onAuthStateChange((event,session)=>{
-  if(event==="INITIAL_SESSION" || event==="SIGNED_IN" || event==="SIGNED_OUT" || event==="TOKEN_REFRESHED"){
-    setTimeout(()=>startSession(session),0);
-  }
+if(event==="SIGNED_OUT")showAuth();
+else if(session&&["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event))
+Promise.resolve().then(()=>sessionStart(session));
 });
 
-// فحص الجلسة الحالية
 (async()=>{
-  const {data,error}=await db.auth.getSession();
-  if(error){
-    message("authMsg",error.message,"err");
-    return;
-  }
-  await startSession(data.session);
+const {data}=await db.auth.getSession();
+await sessionStart(data.session);
 })();
+
+function tabSetup(container,selector){
+$(container).querySelectorAll("button[data-tab]").forEach(b=>{
+b.onclick=()=>{
+$(container).querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.querySelectorAll(selector).forEach(x=>x.classList.add("hidden"));
+$(b.dataset.tab).classList.remove("hidden");
+};
+});
+}
+
+tabSetup("adminTabs",".adminTab");
+tabSetup("citizenTabs",".citizenTab");
+
+function actions(table,id){
+return `<div class="actions">
+<button class="small primary editRow" data-table="${table}" data-id="${id}">تعديل</button>
+<button class="small danger deleteRow" data-table="${table}" data-id="${id}">حذف</button>
+</div>`;
+}
+
+const config={
+organizations:{
+title:"الجهة",
+fields:[
+["name","اسم الجهة","text"],
+["organization_type","نوع الجهة","text"]
+]
+},
+employees:{
+title:"الموظف",
+fields:[
+["employee_number","الرقم الوظيفي","text"],
+["job_title","المسمى الوظيفي","text"],
+["grade","الدرجة","text"],
+["organization_id","الجهة","select","orgs"],
+["profile_id","حساب المواطن","select","citizens"]
+]
+},
+salary_records:{
+title:"المرتب",
+fields:[
+["employee_id","الموظف","select","employees"],
+["month","الشهر","number"],
+["year","السنة","number"],
+["basic_salary","المرتب الأساسي","number"],
+["allowances","العلاوات","number"],
+["deductions","الاستقطاعات","number"],
+["payment_status","حالة الصرف","select",[["pending","قيد الانتظار"],["paid","تم الصرف"]]]
+]
+},
+allowances:{
+title:"العلاوة",
+fields:[
+["employee_id","الموظف","select","employees"],
+["allowance_type","نوع العلاوة","text"],
+["amount","القيمة","number"],
+["status","الحالة","select",[["pending","قيد الانتظار"],["approved","مقبولة"],["paid","تم الصرف"]]]
+]
+},
+financial_releases:{
+title:"الإفراج",
+fields:[
+["organization_id","الجهة","select","orgs"],
+["release_number","رقم الإفراج","text"],
+["amount","القيمة","number"],
+["release_date","التاريخ","date"],
+["notes","ملاحظات","text"],
+["status","الحالة","select",[["pending","قيد الانتظار"],["approved","معتمد"],["paid","تم الصرف"]]]
+]
+}
+};
+
+function sourceOptions(source){
+if(source==="orgs")return orgs.map(x=>[x.id,x.name]);
+if(source==="employees")return employees.map(x=>[x.id,x.employee_number]);
+if(source==="citizens")return profiles.filter(x=>x.role==="citizen").map(x=>[x.id,(x.full_name||"مواطن")+" — "+(x.phone||"")]);
+return source;
+}
+
+function openEditor(table,id){
+const cfg=config[table];
+const record=(adminData[table]||[]).find(x=>x.id===id);
+if(!cfg||!record)return;
+editing={table,id};
+$("modalTitle").textContent="تعديل "+cfg.title;
+$("editFields").innerHTML=cfg.fields.map(([key,label,type,source])=>{
+let value=record[key]??"";
+if(type==="select"){
+let opts=sourceOptions(source);
+return `<label>${label}<select name="${key}">
+<option value="">— بدون اختيار —</option>
+${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?"selected":""}>${esc(l)}</option>`).join("")}
+</select></label>`;
+}
+return `<label>${label}<input name="${key}" type="${type}" value="${esc(value)}"></label>`;
+}).join("");
+$("editModal").classList.remove("hidden");
+}
+
+$("closeModal").onclick=()=>{
+$("editModal").classList.add("hidden");
+editing=null;
+};
+
+$("editForm").onsubmit=async e=>{
+e.preventDefault();
+if(!editing)return;
+const cfg=config[editing.table];
+const raw=Object.fromEntries(new FormData(e.currentTarget));
+const patch={};
+cfg.fields.forEach(([k,,type])=>{
+if(raw[k]!==undefined)
+patch[k]=raw[k]===""?null:(type==="number"?Number(raw[k]):raw[k]);
+});
+const btn=e.currentTarget.querySelector("button");
+btn.disabled=true;
+try{
+const {error}=await db.from(editing.table).update(patch).eq("id",editing.id);
+if(error)throw error;
+$("editModal").classList.add("hidden");
+editing=null;
+msg("adminMsg","تم حفظ التعديلات بنجاح","ok");
+await loadAdmin();
+}catch(err){
+msg("adminMsg","تعذر التعديل: "+err.message,"err");
+}finally{
+btn.disabled=false;
+}
+};
+
+document.addEventListener("click",async e=>{
+const edit=e.target.closest(".editRow");
+if(edit){
+openEditor(edit.dataset.table,edit.dataset.id);
+return;
+}
+const del=e.target.closest(".deleteRow");
+if(del){
+if(!confirm("هل أنت متأكد من حذف هذا السجل؟ لا يمكن التراجع عن الحذف."))return;
+try{
+const {error}=await db.from(del.dataset.table).delete().eq("id",del.dataset.id);
+if(error)throw error;
+msg("adminMsg","تم حذف السجل","ok");
+await loadAdmin();
+}catch(err){
+msg("adminMsg","تعذر الحذف بسبب الصلاحيات أو ارتباط السجل بسجلات أخرى: "+err.message,"err");
+}
+}
+});
+
+async function addForm(formId,table,map){
+$(formId).onsubmit=async e=>{
+e.preventDefault();
+const form=e.currentTarget;
+const btn=form.querySelector("button");
+btn.disabled=true;
+try{
+const raw=Object.fromEntries(new FormData(form));
+const {error}=await db.from(table).insert(map(raw));
+if(error)throw error;
+form.reset();
+msg("adminMsg","تمت الإضافة بنجاح","ok");
+await loadAdmin();
+}catch(err){
+msg("adminMsg","تعذر الحفظ: "+err.message,"err");
+}finally{
+btn.disabled=false;
+}
+};
+}
+
+addForm("orgForm","organizations",d=>({
+name:d.name.trim(),
+organization_type:d.organization_type.trim()
+}));
+
+addForm("empForm","employees",d=>({
+employee_number:d.employee_number.trim(),
+job_title:d.job_title||null,
+grade:d.grade||null,
+organization_id:d.organization_id,
+profile_id:d.profile_id||null
+}));
+
+addForm("salForm","salary_records",d=>({
+employee_id:d.employee_id,
+month:+d.month,
+year:+d.year,
+basic_salary:+d.basic_salary,
+allowances:+d.allowances||0,
+deductions:+d.deductions||0,
+payment_status:d.payment_status||"pending"
+}));
+
+addForm("allForm","allowances",d=>({
+employee_id:d.employee_id,
+allowance_type:d.allowance_type,
+amount:+d.amount,
+status:d.status||"pending"
+}));
+
+addForm("relForm","financial_releases",d=>({
+organization_id:d.organization_id,
+release_number:d.release_number||null,
+amount:+d.amount,
+release_date:d.release_date||null,
+notes:d.notes||null,
+status:d.status||"pending"
+}));
+  async function loadAdmin(){
+try{
+msg("adminMsg","جارٍ تحميل بيانات الإدارة...");
+const [o,e,s,a,r,q,p,d,log]=await Promise.all([
+"organizations","employees","salary_records","allowances",
+"financial_releases","citizen_requests","profiles","documents","audit_logs"
+].map(getRows));
+
+orgs=o;
+employees=e;
+profiles=p;
+adminData={
+organizations:o,
+employees:e,
+salary_records:s,
+allowances:a,
+financial_releases:r
+};
+
+$("nOrg").textContent=o.length;
+$("nEmp").textContent=e.length;
+$("nSal").textContent=s.length;
+$("nAll").textContent=a.length;
+$("nRel").textContent=r.length;
+$("nReq").textContent=q.length;
+$("nCit").textContent=p.filter(x=>x.role==="citizen").length;
+
+fill("empOrg",o,x=>x.name);
+fill("relOrg",o,x=>x.name);
+fill("salEmp",e,x=>x.employee_number);
+fill("allEmp",e,x=>x.employee_number);
+
+$("empProfile").innerHTML='<option value="">بدون ربط حساب</option>'+
+p.filter(x=>x.role==="citizen").map(x=>
+`<option value="${esc(x.id)}">${esc(x.full_name)} — ${esc(x.phone||"")}</option>`
+).join("");
+
+rows("orgRows",o.map(x=>
+`<tr><td>${esc(x.name)}</td><td>${esc(x.organization_type)}</td><td>${actions("organizations",x.id)}</td></tr>`
+).join(""),3);
+
+rows("empRows",e.map(x=>
+`<tr>
+<td>${esc(x.employee_number)}</td>
+<td>${esc(x.job_title)}</td>
+<td>${esc(x.grade)}</td>
+<td>${esc(orgLabel(x.organization_id))}</td>
+<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"غير مربوط")}</td>
+<td>${actions("employees",x.id)}</td>
+</tr>`
+).join(""),6);
+
+rows("salRows",s.map(x=>
+`<tr>
+<td>${esc(empLabel(x.employee_id))}</td>
+<td>${x.month}</td><td>${x.year}</td>
+<td>${fmt(x.net_salary)}</td>
+<td>${esc(statusLabel(x.payment_status))}</td>
+<td>${actions("salary_records",x.id)}</td>
+</tr>`
+).join(""),6);
+
+rows("allRows",a.map(x=>
+`<tr>
+<td>${esc(empLabel(x.employee_id))}</td>
+<td>${esc(x.allowance_type)}</td>
+<td>${fmt(x.amount)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+<td>${actions("allowances",x.id)}</td>
+</tr>`
+).join(""),5);
+
+rows("relRows",r.map(x=>
+`<tr>
+<td>${esc(x.release_number)}</td>
+<td>${esc(orgLabel(x.organization_id))}</td>
+<td>${fmt(x.amount)}</td>
+<td>${date(x.release_date)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+<td>${actions("financial_releases",x.id)}</td>
+</tr>`
+).join(""),6);
+
+rows("reqRows",q.map(x=>
+`<tr>
+<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td>
+<td>${esc(x.request_type)}</td>
+<td>${esc(x.description)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+<td>${date(x.created_at)}</td>
+<td>
+<select class="reqStatus" data-id="${x.id}">
+<option value="">تغيير الحالة</option>
+${["submitted","under_review","approved","rejected","completed"].map(v=>
+`<option value="${v}" ${x.status===v?"selected":""}>${statusLabel(v)}</option>`
+).join("")}
+</select>
+</td></tr>`
+).join(""),6);
+
+rows("docRows",d.map(x=>
+`<tr>
+<td>${esc(x.file_name)}</td>
+<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td>
+<td>${esc(statusLabel(x.review_status))}</td>
+<td>${date(x.created_at)}</td>
+<td>
+<select class="docStatus" data-id="${x.id}">
+<option value="">تغيير الحالة</option>
+<option value="pending">قيد الانتظار</option>
+<option value="approved">مقبول</option>
+<option value="rejected">مرفوض</option>
+</select>
+</td>
+<td><button class="small primary openAdminDoc" data-path="${esc(x.storage_path)}">فتح</button></td>
+</tr>`
+).join(""),6);
+
+rows("citRows",p.filter(x=>x.role==="citizen").map(x=>
+`<tr>
+<td>${esc(x.full_name)}</td>
+<td>${esc(x.phone)}</td>
+<td>${esc(x.role)}</td>
+<td>${esc(orgLabel(x.organization_id))}</td>
+<td><small>${esc(x.id)}</small></td>
+</tr>`
+).join(""),5);
+
+rows("auditRows",log.map(x=>
+`<tr>
+<td>${esc(x.action)}</td>
+<td>${esc(x.table_name)}</td>
+<td>${esc(x.record_id)}</td>
+<td>${esc(String(x.created_at||"").replace("T"," ").slice(0,19))}</td>
+</tr>`
+).join(""),4);
+
+clear("adminMsg");
+}catch(err){
+msg("adminMsg","تعذر تحميل بيانات الإدارة: "+err.message,"err");
+}
+}
+
+$("admin").addEventListener("change",async e=>{
+const el=e.target;
+if(el.matches(".reqStatus")&&el.value){
+const {error}=await db.from("citizen_requests")
+.update({status:el.value}).eq("id",el.dataset.id);
+if(error)msg("adminMsg",error.message,"err");
+else{
+msg("adminMsg","تم تحديث حالة الطلب","ok");
+await loadAdmin();
+}
+}
+if(el.matches(".docStatus")&&el.value){
+const {error}=await db.from("documents")
+.update({review_status:el.value}).eq("id",el.dataset.id);
+if(error)msg("adminMsg",error.message,"err");
+else{
+msg("adminMsg","تم تحديث مراجعة المستند","ok");
+await loadAdmin();
+}
+}
+});
+
+$("admin").addEventListener("click",async e=>{
+const b=e.target.closest(".openAdminDoc");
+if(!b)return;
+try{
+const {data,error}=await db.storage.from("citizen-documents")
+.createSignedUrl(b.dataset.path,60);
+if(error)throw error;
+window.open(data.signedUrl,"_blank","noopener");
+}catch(err){
+msg("adminMsg","تعذر فتح الملف: "+err.message,"err");
+}
+});
+
+$("refreshAdmin").onclick=loadAdmin;
+
+["searchOrgs","searchEmployees"].forEach(id=>{
+$(id).addEventListener("input",()=>{
+const query=$(id).value.toLowerCase();
+const target=id==="searchOrgs"?"orgRows":"empRows";
+$(target).querySelectorAll("tr").forEach(tr=>
+tr.classList.toggle("hidden",!tr.textContent.toLowerCase().includes(query))
+);
+});
+});
+
+async function loadCitizen(){
+try{
+const [s,a,r,q,d,n]=await Promise.all([
+"salary_records","allowances","financial_releases",
+"citizen_requests","documents","notifications"
+].map(getRows));
+
+citizen={s,a,r,q,d,n};
+
+$("cNSal").textContent=s.length;
+$("cNAll").textContent=a.length;
+$("cNReq").textContent=q.length;
+$("cNDoc").textContent=d.length;
+
+$("pName").value=profile.full_name||"";
+$("pPhone").value=profile.phone||"";
+$("pEmail").value=user.email||"";
+
+rows("cSalRows",s.map(x=>
+`<tr>
+<td>${x.month}</td><td>${x.year}</td>
+<td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td>
+<td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td>
+<td>${esc(statusLabel(x.payment_status))}</td>
+</tr>`
+).join(""),7);
+
+rows("cAllRows",a.map(x=>
+`<tr>
+<td>${esc(x.allowance_type)}</td>
+<td>${fmt(x.amount)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+<td>${date(x.created_at)}</td>
+</tr>`
+).join(""),4);
+
+rows("cRelRows",r.map(x=>
+`<tr>
+<td>${esc(x.release_number)}</td>
+<td>${fmt(x.amount)}</td>
+<td>${date(x.release_date)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+</tr>`
+).join(""),4);
+
+rows("cReqRows",q.map(x=>
+`<tr>
+<td>${esc(x.request_type)}</td>
+<td>${esc(x.description)}</td>
+<td>${esc(statusLabel(x.status))}</td>
+<td>${date(x.created_at)}</td>
+</tr>`
+).join(""),4);
+
+rows("cDocRows",d.map(x=>
+`<tr>
+<td>${esc(x.file_name)}</td>
+<td>${esc(statusLabel(x.review_status))}</td>
+<td>${date(x.created_at)}</td>
+<td><button class="small openOwnDoc" data-id="${x.id}">عرض</button></td>
+</tr>`
+).join(""),4);
+
+$("noticeList").innerHTML=n.map(x=>
+`<div class="notice info">
+<b>${esc(x.title)}</b><br>
+${esc(x.body)}<br><small>${date(x.created_at)}</small>
+</div>`
+).join("")||'<p class="muted">لا توجد إشعارات.</p>';
+
+if(!s.length)
+msg("citizenMsg","حسابك نشط. لا توجد مرتبات مرتبطة به بعد؛ يمكن للمدير ربط حسابك بسجل الموظف.","info");
+else clear("citizenMsg");
+
+}catch(err){
+msg("citizenMsg","تعذر تحميل البيانات: "+err.message,"err");
+}
+}
+
+$("profileForm").onsubmit=async e=>{
+e.preventDefault();
+const full_name=$("pName").value.trim();
+const phone=$("pPhone").value.trim();
+const {error}=await db.from("profiles").update({full_name,phone}).eq("id",user.id);
+if(error)msg("citizenMsg",error.message,"err");
+else{
+profile.full_name=full_name;
+profile.phone=phone;
+$("userName").textContent=full_name;
+msg("citizenMsg","تم تحديث الملف الشخصي","ok");
+}
+};
+
+$("requestForm").onsubmit=async e=>{
+e.preventDefault();
+const d=Object.fromEntries(new FormData(e.currentTarget));
+const {error}=await db.from("citizen_requests").insert({
+profile_id:user.id,
+request_type:d.request_type,
+description:d.description||null,
+status:"submitted"
+});
+if(error)msg("citizenMsg",error.message,"err");
+else{
+e.currentTarget.reset();
+await loadCitizen();
+msg("citizenMsg","تم إرسال الطلب","ok");
+}
+};
+
+$("uploadForm").onsubmit=async e=>{
+e.preventDefault();
+const file=$("docFile").files[0];
+if(!file)return;
+if(file.size>8*1024*1024){
+msg("citizenMsg","حجم الملف يتجاوز 8 ميغابايت","err");
+return;
+}
+if(!["application/pdf","image/png","image/jpeg"].includes(file.type)){
+msg("citizenMsg","يسمح بملفات PDF وPNG وJPG فقط","err");
+return;
+}
+const btn=e.currentTarget.querySelector("button");
+btn.disabled=true;
+try{
+const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const path=user.id+"/"+crypto.randomUUID()+"_"+safe;
+const up=await db.storage.from("citizen-documents").upload(path,file,{
+contentType:file.type,upsert:false
+});
+if(up.error)throw up.error;
+const ins=await db.from("documents").insert({
+profile_id:user.id,
+file_name:file.name,
+storage_path:path,
+review_status:"pending"
+});
+if(ins.error){
+await db.storage.from("citizen-documents").remove([path]);
+throw ins.error;
+}
+e.currentTarget.reset();
+await loadCitizen();
+msg("citizenMsg","تم رفع المستند بنجاح","ok");
+}catch(err){
+msg("citizenMsg","تعذر رفع المستند: "+err.message,"err");
+}finally{
+btn.disabled=false;
+}
+};
+
+$("cDocRows").onclick=async e=>{
+const b=e.target.closest(".openOwnDoc");
+if(!b)return;
+const doc=citizen.d.find(x=>x.id===b.dataset.id);
+if(!doc)return;
+const {data,error}=await db.storage.from("citizen-documents")
+.createSignedUrl(doc.storage_path,60);
+if(error)msg("citizenMsg",error.message,"err");
+else window.open(data.signedUrl,"_blank","noopener");
+};
+
+$("pdfBtn").onclick=()=>{
+if(!citizen.s.length){
+msg("citizenMsg","لا توجد مرتبات لإصدار الكشف","info");
+return;
+}
+const lines=citizen.s.map(x=>
+`<tr><td>${x.month}</td><td>${x.year}</td>
+<td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td>
+<td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td>
+<td>${esc(statusLabel(x.payment_status))}</td></tr>`
+).join("");
+
+const w=window.open("","_blank");
+if(!w){
+msg("citizenMsg","اسمح بالنوافذ المنبثقة لطباعة الكشف","err");
+return;
+}
+w.document.write(`<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<title>كشف المرتب</title>
+<style>
+body{font-family:Tahoma;padding:25px}
+h2{text-align:center}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #aaa;padding:9px}
+</style>
+<h2>منصة المالية الرقمية الليبية</h2>
+<p>كشف المرتب — ${esc(profile.full_name)}</p>
+<table>
+<tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr>
+${lines}
+</table>
+<p>نسخة تجريبية</p>
+<script>window.onload=()=>window.print()<\/script>
+</html>`);
+w.document.close();
+};
 </script>
 </body>
 </html>
