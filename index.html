@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -73,11 +74,21 @@ footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
 <section id="auth" class="panel login">
 <h2 id="authTitle">تسجيل الدخول</h2>
 <p class="muted">أهلاً بك في منصة المالية الرقمية الليبية.</p>
+
 <form id="loginForm">
 <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required></div>
 <div class="field"><label>كلمة المرور</label><input id="password" type="password" required></div>
 <button class="primary" style="width:100%">دخول</button>
 </form>
+
+<form id="adminCodeForm" class="hidden" style="margin-top:15px">
+<div class="field">
+<label>رمز دخول المدير — 8 أرقام</label>
+<input id="adminCode" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="أدخل الرمز السري" autocomplete="off" required>
+</div>
+<button class="primary" style="width:100%">دخول المدير</button>
+</form>
+
 <form id="signupForm" class="hidden">
 <div class="field"><label>الاسم الكامل</label><input id="newName" required maxlength="120"></div>
 <div class="field"><label>البريد الإلكتروني</label><input id="newEmail" type="email" required></div>
@@ -85,8 +96,15 @@ footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
 <div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="newPassword" type="password" minlength="8" required></div>
 <button class="primary" style="width:100%">إنشاء حساب مواطن</button>
 </form>
+
 <div id="authMsg"></div>
-<p style="text-align:center"><button id="toggleAuth" class="secondary">إنشاء حساب مواطن جديد</button></p>
+
+<p style="text-align:center">
+<button id="showAdminLogin" type="button" class="secondary">دخول المدير بالرمز السري</button>
+</p>
+<p style="text-align:center">
+<button id="toggleAuth" class="secondary">إنشاء حساب مواطن جديد</button>
+</p>
 </section>
 
 <section id="admin" class="hidden">
@@ -214,6 +232,7 @@ footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
 </section>
 </div>
 </section>
+
 <section id="citizen" class="hidden">
 <div class="panel">
 <h2>بوابة المواطن</h2>
@@ -282,12 +301,7 @@ footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
 <form id="requestForm" class="formgrid">
 <select name="request_type" required>
 <option value="">نوع الطلب</option>
-<option>استفسار مالي</option>
-<option>مراجعة مرتب</option>
-<option>طلب علاوة</option>
-<option>تحديث بيانات</option>
-<option>طلب مستند</option>
-<option>طلب آخر</option>
+<option>استفسار مالي</option><option>مراجعة مرتب</option><option>طلب علاوة</option><option>تحديث بيانات</option><option>طلب مستند</option><option>طلب آخر</option>
 </select>
 <textarea name="description" placeholder="تفاصيل الطلب"></textarea>
 <button>إرسال الطلب</button>
@@ -340,68 +354,29 @@ footer{text-align:center;padding:22px;color:#8490a2;font-size:11px}
 const SUPABASE_URL="https://noiqgmlkkaxdinawylgs.supabase.co";
 const SUPABASE_KEY="sb_publishable_Fn73hyGWfdZqXZZcngxcfA_dIScW4g9";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>Number(v||0).toLocaleString("ar-LY",{maximumFractionDigits:2});
 const date=v=>v?String(v).slice(0,10):"—";
+const statusLabel=v=>({pending:"قيد الانتظار",submitted:"تم الإرسال",under_review:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",paid:"تم الصرف",completed:"مكتمل"}[v]||v||"—");
 
-const statusLabel=v=>({
-pending:"قيد الانتظار",
-submitted:"تم الإرسال",
-under_review:"قيد المراجعة",
-approved:"مقبول",
-rejected:"مرفوض",
-paid:"تم الصرف",
-completed:"مكتمل"
-}[v]||v||"—");
-
-let user=null;
-let profile=null;
-let orgs=[];
-let employees=[];
-let profiles=[];
-let adminData={};
-let citizen={s:[],a:[],r:[],q:[],d:[],n:[]};
-let editing=null;
+let user=null,profile=null,orgs=[],employees=[],profiles=[],adminData={},citizen={s:[],a:[],r:[],q:[],d:[],n:[]},editing=null;
 
 function msg(id,t,type="info"){
-const e=$(id);
-e.className="notice "+type;
-e.textContent=t;
+const e=$(id);e.className="notice "+type;e.textContent=t;
 }
-
-function clear(id){
-$(id).textContent="";
-$(id).className="";
-}
-
-function rows(id,html,n=4){
-$(id).innerHTML=html||`<tr><td colspan="${n}" class="empty">لا توجد بيانات</td></tr>`;
-}
-
+function clear(id){$(id).textContent="";$(id).className="";}
+function rows(id,html,n=4){$(id).innerHTML=html||`<tr><td colspan="${n}" class="empty">لا توجد بيانات</td></tr>`;}
 async function getRows(table){
 const {data,error}=await db.from(table).select("*").limit(500);
-if(error)throw error;
-return data||[];
+if(error)throw error;return data||[];
 }
-
 function fill(id,list,label){
-$(id).innerHTML='<option value="">اختر</option>'+
-list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join("");
+$(id).innerHTML='<option value="">اختر</option>'+list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join("");
 }
-
-function orgLabel(id){
-return orgs.find(x=>x.id===id)?.name||"—";
-}
-
-function empLabel(id){
-return employees.find(x=>x.id===id)?.employee_number||"—";
-}
+function orgLabel(id){return orgs.find(x=>x.id===id)?.name||"—";}
+function empLabel(id){return employees.find(x=>x.id===id)?.employee_number||"—";}
 
 function showAuth(t=""){
 ["admin","citizen","userArea"].forEach(x=>$(x).classList.add("hidden"));
@@ -409,26 +384,58 @@ $("auth").classList.remove("hidden");
 if(t)msg("authMsg",t,"err");
 }
 
-$("toggleAuth").onclick=()=>{
-let s=$("signupForm").classList.toggle("hidden");
-$("loginForm").classList.toggle("hidden",s);
-$("authTitle").textContent=s?"إنشاء حساب مواطن":"تسجيل الدخول";
-$("toggleAuth").textContent=s?"العودة لتسجيل الدخول":"إنشاء حساب مواطن جديد";
+$("showAdminLogin").onclick=()=>{
+$("adminCodeForm").classList.toggle("hidden");
+$("loginForm").classList.add("hidden");
+$("signupForm").classList.add("hidden");
+$("authTitle").textContent="دخول المدير";
+$("adminCode").value="";
 clear("authMsg");
+};
+
+$("toggleAuth").onclick=()=>{
+const signup=$("signupForm").classList.toggle("hidden");
+$("loginForm").classList.toggle("hidden",signup);
+$("adminCodeForm").classList.add("hidden");
+$("authTitle").textContent=signup?"إنشاء حساب مواطن":"تسجيل الدخول";
+$("toggleAuth").textContent=signup?"العودة لتسجيل الدخول":"إنشاء حساب مواطن جديد";
+$("showAdminLogin").classList.remove("hidden");
+clear("authMsg");
+};
+
+$("adminCodeForm").onsubmit=async e=>{
+e.preventDefault();
+const code=$("adminCode").value.trim();
+const btn=e.currentTarget.querySelector("button");
+if(!/^\d{8}$/.test(code)){
+msg("authMsg","الرمز يجب أن يتكون من 8 أرقام","err");return;
+}
+btn.disabled=true;btn.textContent="جارٍ التحقق...";
+try{
+const {data,error}=await db.functions.invoke("super-handler",{body:{code}});
+if(error)throw error;
+if(!data?.success||!data?.token_hash)throw new Error(data?.error||"تعذر التحقق من الرمز");
+const {data:loginData,error:loginError}=await db.auth.verifyOtp({token_hash:data.token_hash,type:"magiclink"});
+if(loginError)throw loginError;
+if(!loginData.session)throw new Error("لم يتم إنشاء جلسة المدير");
+$("adminCode").value="";
+clear("authMsg");
+}catch(err){
+msg("authMsg","تعذر دخول المدير: "+(err.message||"خطأ غير معروف"),"err");
+}finally{
+btn.disabled=false;btn.textContent="دخول المدير";
+}
 };
 
 $("loginForm").onsubmit=async e=>{
 e.preventDefault();
-let {error}=await db.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
-});
+const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
 if(error)msg("authMsg","تعذر الدخول: "+error.message,"err");
 };
 
 $("signupForm").onsubmit=async e=>{
 e.preventDefault();
-let {data,error}=await db.auth.signUp({
+const {data,error}=await db.auth.signUp({
 email:$("newEmail").value.trim(),
 password:$("newPassword").value,
 options:{data:{full_name:$("newName").value.trim()}}
@@ -437,50 +444,37 @@ if(error)msg("authMsg",error.message,"err");
 else msg("authMsg",data.session?"تم إنشاء الحساب.":"تم إنشاء الحساب؛ تحقق من بريدك لتأكيده ثم سجّل الدخول.","ok");
 };
 
-$("logout").onclick=async()=>{
-await db.auth.signOut();
-showAuth("تم تسجيل الخروج.");
-};
+$("logout").onclick=async()=>{await db.auth.signOut();showAuth("تم تسجيل الخروج.");};
 
 async function sessionStart(session){
-if(!session){
-user=null;
-profile=null;
-showAuth();
-return;
-}
+if(!session){user=null;profile=null;showAuth();return;}
 user=session.user;
-let {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
 if(error||!data){
 await db.auth.signOut();
-showAuth("تعذر تحميل ملف المستخدم: "+(error?.message||"لا يوجد سجل"));
-return;
+showAuth("تعذر تحميل ملف المستخدم: "+(error?.message||"لا يوجد سجل"));return;
 }
 profile=data;
 $("auth").classList.add("hidden");
 $("userArea").classList.remove("hidden");
 $("userName").textContent=data.full_name||user.email;
 if(["super_admin","ministry_admin","entity_admin"].includes(data.role)){
-$("admin").classList.remove("hidden");
-$("citizen").classList.add("hidden");
-await loadAdmin();
+$("admin").classList.remove("hidden");$("citizen").classList.add("hidden");await loadAdmin();
 }else{
-$("citizen").classList.remove("hidden");
-$("admin").classList.add("hidden");
-await loadCitizen();
+$("citizen").classList.remove("hidden");$("admin").classList.add("hidden");await loadCitizen();
 }
 }
 
+let handlingSession=false;
 db.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT")showAuth();
-else if(session&&["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event))
-Promise.resolve().then(()=>sessionStart(session));
+if(event==="SIGNED_OUT"){showAuth();return;}
+if(session&&["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event)){
+if(handlingSession)return;
+handlingSession=true;
+Promise.resolve().then(()=>sessionStart(session)).finally(()=>{handlingSession=false;});
+}
 });
-
-(async()=>{
-const {data}=await db.auth.getSession();
-await sessionStart(data.session);
-})();
+(async()=>{const {data}=await db.auth.getSession();await sessionStart(data.session);})();
 
 function tabSetup(container,selector){
 $(container).querySelectorAll("button[data-tab]").forEach(b=>{
@@ -492,67 +486,19 @@ $(b.dataset.tab).classList.remove("hidden");
 };
 });
 }
-
 tabSetup("adminTabs",".adminTab");
 tabSetup("citizenTabs",".citizenTab");
 
 function actions(table,id){
-return `<div class="actions">
-<button class="small primary editRow" data-table="${table}" data-id="${id}">تعديل</button>
-<button class="small danger deleteRow" data-table="${table}" data-id="${id}">حذف</button>
-</div>`;
+return `<div class="actions"><button class="small primary editRow" data-table="${table}" data-id="${id}">تعديل</button><button class="small danger deleteRow" data-table="${table}" data-id="${id}">حذف</button></div>`;
 }
 
 const config={
-organizations:{
-title:"الجهة",
-fields:[
-["name","اسم الجهة","text"],
-["organization_type","نوع الجهة","text"]
-]
-},
-employees:{
-title:"الموظف",
-fields:[
-["employee_number","الرقم الوظيفي","text"],
-["job_title","المسمى الوظيفي","text"],
-["grade","الدرجة","text"],
-["organization_id","الجهة","select","orgs"],
-["profile_id","حساب المواطن","select","citizens"]
-]
-},
-salary_records:{
-title:"المرتب",
-fields:[
-["employee_id","الموظف","select","employees"],
-["month","الشهر","number"],
-["year","السنة","number"],
-["basic_salary","المرتب الأساسي","number"],
-["allowances","العلاوات","number"],
-["deductions","الاستقطاعات","number"],
-["payment_status","حالة الصرف","select",[["pending","قيد الانتظار"],["paid","تم الصرف"]]]
-]
-},
-allowances:{
-title:"العلاوة",
-fields:[
-["employee_id","الموظف","select","employees"],
-["allowance_type","نوع العلاوة","text"],
-["amount","القيمة","number"],
-["status","الحالة","select",[["pending","قيد الانتظار"],["approved","مقبولة"],["paid","تم الصرف"]]]
-]
-},
-financial_releases:{
-title:"الإفراج",
-fields:[
-["organization_id","الجهة","select","orgs"],
-["release_number","رقم الإفراج","text"],
-["amount","القيمة","number"],
-["release_date","التاريخ","date"],
-["notes","ملاحظات","text"],
-["status","الحالة","select",[["pending","قيد الانتظار"],["approved","معتمد"],["paid","تم الصرف"]]]
-]
-}
+organizations:{title:"الجهة",fields:[["name","اسم الجهة","text"],["organization_type","نوع الجهة","text"]]},
+employees:{title:"الموظف",fields:[["employee_number","الرقم الوظيفي","text"],["job_title","المسمى الوظيفي","text"],["grade","الدرجة","text"],["organization_id","الجهة","select","orgs"],["profile_id","حساب المواطن","select","citizens"]]},
+salary_records:{title:"المرتب",fields:[["employee_id","الموظف","select","employees"],["month","الشهر","number"],["year","السنة","number"],["basic_salary","المرتب الأساسي","number"],["allowances","العلاوات","number"],["deductions","الاستقطاعات","number"],["payment_status","حالة الصرف","select",[["pending","قيد الانتظار"],["paid","تم الصرف"]]]]},
+allowances:{title:"العلاوة",fields:[["employee_id","الموظف","select","employees"],["allowance_type","نوع العلاوة","text"],["amount","القيمة","number"],["status","الحالة","select",[["pending","قيد الانتظار"],["approved","مقبولة"],["paid","تم الصرف"]]]]},
+financial_releases:{title:"الإفراج",fields:[["organization_id","الجهة","select","orgs"],["release_number","رقم الإفراج","text"],["amount","القيمة","number"],["release_date","التاريخ","date"],["notes","ملاحظات","text"],["status","الحالة","select",[["pending","قيد الانتظار"],["approved","معتمد"],["paid","تم الصرف"]]]]}
 };
 
 function sourceOptions(source){
@@ -563,522 +509,178 @@ return source;
 }
 
 function openEditor(table,id){
-const cfg=config[table];
-const record=(adminData[table]||[]).find(x=>x.id===id);
+const cfg=config[table],record=(adminData[table]||[]).find(x=>x.id===id);
 if(!cfg||!record)return;
 editing={table,id};
 $("modalTitle").textContent="تعديل "+cfg.title;
 $("editFields").innerHTML=cfg.fields.map(([key,label,type,source])=>{
-let value=record[key]??"";
+const value=record[key]??"";
 if(type==="select"){
-let opts=sourceOptions(source);
-return `<label>${label}<select name="${key}">
-<option value="">— بدون اختيار —</option>
-${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?"selected":""}>${esc(l)}</option>`).join("")}
-</select></label>`;
+const opts=sourceOptions(source);
+return `<label>${label}<select name="${key}"><option value="">— بدون اختيار —</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
 }
 return `<label>${label}<input name="${key}" type="${type}" value="${esc(value)}"></label>`;
 }).join("");
 $("editModal").classList.remove("hidden");
 }
 
-$("closeModal").onclick=()=>{
-$("editModal").classList.add("hidden");
-editing=null;
-};
+$("closeModal").onclick=()=>{$("editModal").classList.add("hidden");editing=null;};
 
 $("editForm").onsubmit=async e=>{
-e.preventDefault();
-if(!editing)return;
-const cfg=config[editing.table];
-const raw=Object.fromEntries(new FormData(e.currentTarget));
-const patch={};
-cfg.fields.forEach(([k,,type])=>{
-if(raw[k]!==undefined)
-patch[k]=raw[k]===""?null:(type==="number"?Number(raw[k]):raw[k]);
-});
-const btn=e.currentTarget.querySelector("button");
-btn.disabled=true;
+e.preventDefault();if(!editing)return;
+const cfg=config[editing.table],raw=Object.fromEntries(new FormData(e.currentTarget)),patch={};
+cfg.fields.forEach(([k,,type])=>{if(raw[k]!==undefined)patch[k]=raw[k]===""?null:(type==="number"?Number(raw[k]):raw[k]);});
+const btn=e.currentTarget.querySelector("button");btn.disabled=true;
 try{
 const {error}=await db.from(editing.table).update(patch).eq("id",editing.id);
 if(error)throw error;
-$("editModal").classList.add("hidden");
-editing=null;
-msg("adminMsg","تم حفظ التعديلات بنجاح","ok");
-await loadAdmin();
-}catch(err){
-msg("adminMsg","تعذر التعديل: "+err.message,"err");
-}finally{
-btn.disabled=false;
-}
+$("editModal").classList.add("hidden");editing=null;
+msg("adminMsg","تم حفظ التعديلات بنجاح","ok");await loadAdmin();
+}catch(err){msg("adminMsg","تعذر التعديل: "+err.message,"err");}
+finally{btn.disabled=false;}
 };
 
 document.addEventListener("click",async e=>{
 const edit=e.target.closest(".editRow");
-if(edit){
-openEditor(edit.dataset.table,edit.dataset.id);
-return;
-}
+if(edit){openEditor(edit.dataset.table,edit.dataset.id);return;}
 const del=e.target.closest(".deleteRow");
 if(del){
 if(!confirm("هل أنت متأكد من حذف هذا السجل؟ لا يمكن التراجع عن الحذف."))return;
 try{
 const {error}=await db.from(del.dataset.table).delete().eq("id",del.dataset.id);
 if(error)throw error;
-msg("adminMsg","تم حذف السجل","ok");
-await loadAdmin();
-}catch(err){
-msg("adminMsg","تعذر الحذف بسبب الصلاحيات أو ارتباط السجل بسجلات أخرى: "+err.message,"err");
-}
+msg("adminMsg","تم حذف السجل","ok");await loadAdmin();
+}catch(err){msg("adminMsg","تعذر الحذف بسبب الصلاحيات أو ارتباط السجل بسجلات أخرى: "+err.message,"err");}
 }
 });
 
 async function addForm(formId,table,map){
 $(formId).onsubmit=async e=>{
-e.preventDefault();
-const form=e.currentTarget;
-const btn=form.querySelector("button");
-btn.disabled=true;
+e.preventDefault();const form=e.currentTarget,btn=form.querySelector("button");btn.disabled=true;
 try{
 const raw=Object.fromEntries(new FormData(form));
 const {error}=await db.from(table).insert(map(raw));
 if(error)throw error;
-form.reset();
-msg("adminMsg","تمت الإضافة بنجاح","ok");
-await loadAdmin();
-}catch(err){
-msg("adminMsg","تعذر الحفظ: "+err.message,"err");
-}finally{
-btn.disabled=false;
-}
+form.reset();msg("adminMsg","تمت الإضافة بنجاح","ok");await loadAdmin();
+}catch(err){msg("adminMsg","تعذر الحفظ: "+err.message,"err");}
+finally{btn.disabled=false;}
 };
 }
 
-addForm("orgForm","organizations",d=>({
-name:d.name.trim(),
-organization_type:d.organization_type.trim()
-}));
+addForm("orgForm","organizations",d=>({name:d.name.trim(),organization_type:d.organization_type.trim()}));
+addForm("empForm","employees",d=>({employee_number:d.employee_number.trim(),job_title:d.job_title||null,grade:d.grade||null,organization_id:d.organization_id,profile_id:d.profile_id||null}));
+addForm("salForm","salary_records",d=>({employee_id:d.employee_id,month:+d.month,year:+d.year,basic_salary:+d.basic_salary,allowances:+d.allowances||0,deductions:+d.deductions||0,payment_status:d.payment_status||"pending"}));
+addForm("allForm","allowances",d=>({employee_id:d.employee_id,allowance_type:d.allowance_type,amount:+d.amount,status:d.status||"pending"}));
+addForm("relForm","financial_releases",d=>({organization_id:d.organization_id,release_number:d.release_number||null,amount:+d.amount,release_date:d.release_date||null,notes:d.notes||null,status:d.status||"pending"}));
 
-addForm("empForm","employees",d=>({
-employee_number:d.employee_number.trim(),
-job_title:d.job_title||null,
-grade:d.grade||null,
-organization_id:d.organization_id,
-profile_id:d.profile_id||null
-}));
-
-addForm("salForm","salary_records",d=>({
-employee_id:d.employee_id,
-month:+d.month,
-year:+d.year,
-basic_salary:+d.basic_salary,
-allowances:+d.allowances||0,
-deductions:+d.deductions||0,
-payment_status:d.payment_status||"pending"
-}));
-
-addForm("allForm","allowances",d=>({
-employee_id:d.employee_id,
-allowance_type:d.allowance_type,
-amount:+d.amount,
-status:d.status||"pending"
-}));
-
-addForm("relForm","financial_releases",d=>({
-organization_id:d.organization_id,
-release_number:d.release_number||null,
-amount:+d.amount,
-release_date:d.release_date||null,
-notes:d.notes||null,
-status:d.status||"pending"
-}));
-  async function loadAdmin(){
+async function loadAdmin(){
 try{
 msg("adminMsg","جارٍ تحميل بيانات الإدارة...");
-const [o,e,s,a,r,q,p,d,log]=await Promise.all([
-"organizations","employees","salary_records","allowances",
-"financial_releases","citizen_requests","profiles","documents","audit_logs"
-].map(getRows));
-
-orgs=o;
-employees=e;
-profiles=p;
-adminData={
-organizations:o,
-employees:e,
-salary_records:s,
-allowances:a,
-financial_releases:r
-};
-
-$("nOrg").textContent=o.length;
-$("nEmp").textContent=e.length;
-$("nSal").textContent=s.length;
-$("nAll").textContent=a.length;
-$("nRel").textContent=r.length;
-$("nReq").textContent=q.length;
-$("nCit").textContent=p.filter(x=>x.role==="citizen").length;
-
-fill("empOrg",o,x=>x.name);
-fill("relOrg",o,x=>x.name);
-fill("salEmp",e,x=>x.employee_number);
-fill("allEmp",e,x=>x.employee_number);
-
-$("empProfile").innerHTML='<option value="">بدون ربط حساب</option>'+
-p.filter(x=>x.role==="citizen").map(x=>
-`<option value="${esc(x.id)}">${esc(x.full_name)} — ${esc(x.phone||"")}</option>`
-).join("");
-
-rows("orgRows",o.map(x=>
-`<tr><td>${esc(x.name)}</td><td>${esc(x.organization_type)}</td><td>${actions("organizations",x.id)}</td></tr>`
-).join(""),3);
-
-rows("empRows",e.map(x=>
-`<tr>
-<td>${esc(x.employee_number)}</td>
-<td>${esc(x.job_title)}</td>
-<td>${esc(x.grade)}</td>
-<td>${esc(orgLabel(x.organization_id))}</td>
-<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"غير مربوط")}</td>
-<td>${actions("employees",x.id)}</td>
-</tr>`
-).join(""),6);
-
-rows("salRows",s.map(x=>
-`<tr>
-<td>${esc(empLabel(x.employee_id))}</td>
-<td>${x.month}</td><td>${x.year}</td>
-<td>${fmt(x.net_salary)}</td>
-<td>${esc(statusLabel(x.payment_status))}</td>
-<td>${actions("salary_records",x.id)}</td>
-</tr>`
-).join(""),6);
-
-rows("allRows",a.map(x=>
-`<tr>
-<td>${esc(empLabel(x.employee_id))}</td>
-<td>${esc(x.allowance_type)}</td>
-<td>${fmt(x.amount)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-<td>${actions("allowances",x.id)}</td>
-</tr>`
-).join(""),5);
-
-rows("relRows",r.map(x=>
-`<tr>
-<td>${esc(x.release_number)}</td>
-<td>${esc(orgLabel(x.organization_id))}</td>
-<td>${fmt(x.amount)}</td>
-<td>${date(x.release_date)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-<td>${actions("financial_releases",x.id)}</td>
-</tr>`
-).join(""),6);
-
-rows("reqRows",q.map(x=>
-`<tr>
-<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td>
-<td>${esc(x.request_type)}</td>
-<td>${esc(x.description)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-<td>${date(x.created_at)}</td>
-<td>
-<select class="reqStatus" data-id="${x.id}">
-<option value="">تغيير الحالة</option>
-${["submitted","under_review","approved","rejected","completed"].map(v=>
-`<option value="${v}" ${x.status===v?"selected":""}>${statusLabel(v)}</option>`
-).join("")}
-</select>
-</td></tr>`
-).join(""),6);
-
-rows("docRows",d.map(x=>
-`<tr>
-<td>${esc(x.file_name)}</td>
-<td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td>
-<td>${esc(statusLabel(x.review_status))}</td>
-<td>${date(x.created_at)}</td>
-<td>
-<select class="docStatus" data-id="${x.id}">
-<option value="">تغيير الحالة</option>
-<option value="pending">قيد الانتظار</option>
-<option value="approved">مقبول</option>
-<option value="rejected">مرفوض</option>
-</select>
-</td>
-<td><button class="small primary openAdminDoc" data-path="${esc(x.storage_path)}">فتح</button></td>
-</tr>`
-).join(""),6);
-
-rows("citRows",p.filter(x=>x.role==="citizen").map(x=>
-`<tr>
-<td>${esc(x.full_name)}</td>
-<td>${esc(x.phone)}</td>
-<td>${esc(x.role)}</td>
-<td>${esc(orgLabel(x.organization_id))}</td>
-<td><small>${esc(x.id)}</small></td>
-</tr>`
-).join(""),5);
-
-rows("auditRows",log.map(x=>
-`<tr>
-<td>${esc(x.action)}</td>
-<td>${esc(x.table_name)}</td>
-<td>${esc(x.record_id)}</td>
-<td>${esc(String(x.created_at||"").replace("T"," ").slice(0,19))}</td>
-</tr>`
-).join(""),4);
-
+const [o,e,s,a,r,q,p,d,log]=await Promise.all(["organizations","employees","salary_records","allowances","financial_releases","citizen_requests","profiles","documents","audit_logs"].map(getRows));
+orgs=o;employees=e;profiles=p;
+adminData={organizations:o,employees:e,salary_records:s,allowances:a,financial_releases:r};
+$("nOrg").textContent=o.length;$("nEmp").textContent=e.length;$("nSal").textContent=s.length;$("nAll").textContent=a.length;$("nRel").textContent=r.length;$("nReq").textContent=q.length;$("nCit").textContent=p.filter(x=>x.role==="citizen").length;
+fill("empOrg",o,x=>x.name);fill("relOrg",o,x=>x.name);fill("salEmp",e,x=>x.employee_number);fill("allEmp",e,x=>x.employee_number);
+$("empProfile").innerHTML='<option value="">بدون ربط حساب</option>'+p.filter(x=>x.role==="citizen").map(x=>`<option value="${esc(x.id)}">${esc(x.full_name)} — ${esc(x.phone||"")}</option>`).join("");
+rows("orgRows",o.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.organization_type)}</td><td>${actions("organizations",x.id)}</td></tr>`).join(""),3);
+rows("empRows",e.map(x=>`<tr><td>${esc(x.employee_number)}</td><td>${esc(x.job_title)}</td><td>${esc(x.grade)}</td><td>${esc(orgLabel(x.organization_id))}</td><td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"غير مربوط")}</td><td>${actions("employees",x.id)}</td></tr>`).join(""),6);
+rows("salRows",s.map(x=>`<tr><td>${esc(empLabel(x.employee_id))}</td><td>${x.month}</td><td>${x.year}</td><td>${fmt(x.net_salary)}</td><td>${esc(statusLabel(x.payment_status))}</td><td>${actions("salary_records",x.id)}</td></tr>`).join(""),6);
+rows("allRows",a.map(x=>`<tr><td>${esc(empLabel(x.employee_id))}</td><td>${esc(x.allowance_type)}</td><td>${fmt(x.amount)}</td><td>${esc(statusLabel(x.status))}</td><td>${actions("allowances",x.id)}</td></tr>`).join(""),5);
+rows("relRows",r.map(x=>`<tr><td>${esc(x.release_number)}</td><td>${esc(orgLabel(x.organization_id))}</td><td>${fmt(x.amount)}</td><td>${date(x.release_date)}</td><td>${esc(statusLabel(x.status))}</td><td>${actions("financial_releases",x.id)}</td></tr>`).join(""),6);
+rows("reqRows",q.map(x=>`<tr><td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td><td>${esc(statusLabel(x.status))}</td><td>${date(x.created_at)}</td><td><select class="reqStatus" data-id="${x.id}"><option value="">تغيير الحالة</option>${["submitted","under_review","approved","rejected","completed"].map(v=>`<option value="${v}" ${x.status===v?"selected":""}>${statusLabel(v)}</option>`).join("")}</select></td></tr>`).join(""),6);
+rows("docRows",d.map(x=>`<tr><td>${esc(x.file_name)}</td><td>${esc(p.find(z=>z.id===x.profile_id)?.full_name||"مواطن")}</td><td>${esc(statusLabel(x.review_status))}</td><td>${date(x.created_at)}</td><td><select class="docStatus" data-id="${x.id}"><option value="">تغيير الحالة</option><option value="pending">قيد الانتظار</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option></select></td><td><button class="small primary openAdminDoc" data-path="${esc(x.storage_path)}">فتح</button></td></tr>`).join(""),6);
+rows("citRows",p.filter(x=>x.role==="citizen").map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.role)}</td><td>${esc(orgLabel(x.organization_id))}</td><td><small>${esc(x.id)}</small></td></tr>`).join(""),5);
+rows("auditRows",log.map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.table_name)}</td><td>${esc(x.record_id)}</td><td>${esc(String(x.created_at||"").replace("T"," ").slice(0,19))}</td></tr>`).join(""),4);
 clear("adminMsg");
-}catch(err){
-msg("adminMsg","تعذر تحميل بيانات الإدارة: "+err.message,"err");
-}
+}catch(err){msg("adminMsg","تعذر تحميل بيانات الإدارة: "+err.message,"err");}
 }
 
 $("admin").addEventListener("change",async e=>{
 const el=e.target;
 if(el.matches(".reqStatus")&&el.value){
-const {error}=await db.from("citizen_requests")
-.update({status:el.value}).eq("id",el.dataset.id);
-if(error)msg("adminMsg",error.message,"err");
-else{
-msg("adminMsg","تم تحديث حالة الطلب","ok");
-await loadAdmin();
-}
+const {error}=await db.from("citizen_requests").update({status:el.value}).eq("id",el.dataset.id);
+if(error)msg("adminMsg",error.message,"err");else{msg("adminMsg","تم تحديث حالة الطلب","ok");await loadAdmin();}
 }
 if(el.matches(".docStatus")&&el.value){
-const {error}=await db.from("documents")
-.update({review_status:el.value}).eq("id",el.dataset.id);
-if(error)msg("adminMsg",error.message,"err");
-else{
-msg("adminMsg","تم تحديث مراجعة المستند","ok");
-await loadAdmin();
-}
+const {error}=await db.from("documents").update({review_status:el.value}).eq("id",el.dataset.id);
+if(error)msg("adminMsg",error.message,"err");else{msg("adminMsg","تم تحديث مراجعة المستند","ok");await loadAdmin();}
 }
 });
 
 $("admin").addEventListener("click",async e=>{
-const b=e.target.closest(".openAdminDoc");
-if(!b)return;
+const b=e.target.closest(".openAdminDoc");if(!b)return;
 try{
-const {data,error}=await db.storage.from("citizen-documents")
-.createSignedUrl(b.dataset.path,60);
-if(error)throw error;
-window.open(data.signedUrl,"_blank","noopener");
-}catch(err){
-msg("adminMsg","تعذر فتح الملف: "+err.message,"err");
-}
+const {data,error}=await db.storage.from("citizen-documents").createSignedUrl(b.dataset.path,60);
+if(error)throw error;window.open(data.signedUrl,"_blank","noopener");
+}catch(err){msg("adminMsg","تعذر فتح الملف: "+err.message,"err");}
 });
 
 $("refreshAdmin").onclick=loadAdmin;
-
 ["searchOrgs","searchEmployees"].forEach(id=>{
 $(id).addEventListener("input",()=>{
-const query=$(id).value.toLowerCase();
-const target=id==="searchOrgs"?"orgRows":"empRows";
-$(target).querySelectorAll("tr").forEach(tr=>
-tr.classList.toggle("hidden",!tr.textContent.toLowerCase().includes(query))
-);
+const query=$(id).value.toLowerCase(),target=id==="searchOrgs"?"orgRows":"empRows";
+$(target).querySelectorAll("tr").forEach(tr=>tr.classList.toggle("hidden",!tr.textContent.toLowerCase().includes(query)));
 });
 });
 
 async function loadCitizen(){
 try{
-const [s,a,r,q,d,n]=await Promise.all([
-"salary_records","allowances","financial_releases",
-"citizen_requests","documents","notifications"
-].map(getRows));
-
+const [s,a,r,q,d,n]=await Promise.all(["salary_records","allowances","financial_releases","citizen_requests","documents","notifications"].map(getRows));
 citizen={s,a,r,q,d,n};
-
-$("cNSal").textContent=s.length;
-$("cNAll").textContent=a.length;
-$("cNReq").textContent=q.length;
-$("cNDoc").textContent=d.length;
-
-$("pName").value=profile.full_name||"";
-$("pPhone").value=profile.phone||"";
-$("pEmail").value=user.email||"";
-
-rows("cSalRows",s.map(x=>
-`<tr>
-<td>${x.month}</td><td>${x.year}</td>
-<td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td>
-<td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td>
-<td>${esc(statusLabel(x.payment_status))}</td>
-</tr>`
-).join(""),7);
-
-rows("cAllRows",a.map(x=>
-`<tr>
-<td>${esc(x.allowance_type)}</td>
-<td>${fmt(x.amount)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-<td>${date(x.created_at)}</td>
-</tr>`
-).join(""),4);
-
-rows("cRelRows",r.map(x=>
-`<tr>
-<td>${esc(x.release_number)}</td>
-<td>${fmt(x.amount)}</td>
-<td>${date(x.release_date)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-</tr>`
-).join(""),4);
-
-rows("cReqRows",q.map(x=>
-`<tr>
-<td>${esc(x.request_type)}</td>
-<td>${esc(x.description)}</td>
-<td>${esc(statusLabel(x.status))}</td>
-<td>${date(x.created_at)}</td>
-</tr>`
-).join(""),4);
-
-rows("cDocRows",d.map(x=>
-`<tr>
-<td>${esc(x.file_name)}</td>
-<td>${esc(statusLabel(x.review_status))}</td>
-<td>${date(x.created_at)}</td>
-<td><button class="small openOwnDoc" data-id="${x.id}">عرض</button></td>
-</tr>`
-).join(""),4);
-
-$("noticeList").innerHTML=n.map(x=>
-`<div class="notice info">
-<b>${esc(x.title)}</b><br>
-${esc(x.body)}<br><small>${date(x.created_at)}</small>
-</div>`
-).join("")||'<p class="muted">لا توجد إشعارات.</p>';
-
-if(!s.length)
-msg("citizenMsg","حسابك نشط. لا توجد مرتبات مرتبطة به بعد؛ يمكن للمدير ربط حسابك بسجل الموظف.","info");
-else clear("citizenMsg");
-
-}catch(err){
-msg("citizenMsg","تعذر تحميل البيانات: "+err.message,"err");
-}
+$("cNSal").textContent=s.length;$("cNAll").textContent=a.length;$("cNReq").textContent=q.length;$("cNDoc").textContent=d.length;
+$("pName").value=profile.full_name||"";$("pPhone").value=profile.phone||"";$("pEmail").value=user.email||"";
+rows("cSalRows",s.map(x=>`<tr><td>${x.month}</td><td>${x.year}</td><td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td><td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td><td>${esc(statusLabel(x.payment_status))}</td></tr>`).join(""),7);
+rows("cAllRows",a.map(x=>`<tr><td>${esc(x.allowance_type)}</td><td>${fmt(x.amount)}</td><td>${esc(statusLabel(x.status))}</td><td>${date(x.created_at)}</td></tr>`).join(""),4);
+rows("cRelRows",r.map(x=>`<tr><td>${esc(x.release_number)}</td><td>${fmt(x.amount)}</td><td>${date(x.release_date)}</td><td>${esc(statusLabel(x.status))}</td></tr>`).join(""),4);
+rows("cReqRows",q.map(x=>`<tr><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td><td>${esc(statusLabel(x.status))}</td><td>${date(x.created_at)}</td></tr>`).join(""),4);
+rows("cDocRows",d.map(x=>`<tr><td>${esc(x.file_name)}</td><td>${esc(statusLabel(x.review_status))}</td><td>${date(x.created_at)}</td><td><button class="small openOwnDoc" data-id="${x.id}">عرض</button></td></tr>`).join(""),4);
+$("noticeList").innerHTML=n.map(x=>`<div class="notice info"><b>${esc(x.title)}</b><br>${esc(x.body)}<br><small>${date(x.created_at)}</small></div>`).join("")||'<p class="muted">لا توجد إشعارات.</p>';
+if(!s.length)msg("citizenMsg","حسابك نشط. لا توجد مرتبات مرتبطة به بعد؛ يمكن للمدير ربط حسابك بسجل الموظف.","info");else clear("citizenMsg");
+}catch(err){msg("citizenMsg","تعذر تحميل البيانات: "+err.message,"err");}
 }
 
 $("profileForm").onsubmit=async e=>{
 e.preventDefault();
-const full_name=$("pName").value.trim();
-const phone=$("pPhone").value.trim();
+const full_name=$("pName").value.trim(),phone=$("pPhone").value.trim();
 const {error}=await db.from("profiles").update({full_name,phone}).eq("id",user.id);
-if(error)msg("citizenMsg",error.message,"err");
-else{
-profile.full_name=full_name;
-profile.phone=phone;
-$("userName").textContent=full_name;
-msg("citizenMsg","تم تحديث الملف الشخصي","ok");
-}
+if(error)msg("citizenMsg",error.message,"err");else{profile.full_name=full_name;profile.phone=phone;$("userName").textContent=full_name;msg("citizenMsg","تم تحديث الملف الشخصي","ok");}
 };
 
 $("requestForm").onsubmit=async e=>{
-e.preventDefault();
-const d=Object.fromEntries(new FormData(e.currentTarget));
-const {error}=await db.from("citizen_requests").insert({
-profile_id:user.id,
-request_type:d.request_type,
-description:d.description||null,
-status:"submitted"
-});
-if(error)msg("citizenMsg",error.message,"err");
-else{
-e.currentTarget.reset();
-await loadCitizen();
-msg("citizenMsg","تم إرسال الطلب","ok");
-}
+e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));
+const {error}=await db.from("citizen_requests").insert({profile_id:user.id,request_type:d.request_type,description:d.description||null,status:"submitted"});
+if(error)msg("citizenMsg",error.message,"err");else{e.currentTarget.reset();await loadCitizen();msg("citizenMsg","تم إرسال الطلب","ok");}
 };
 
 $("uploadForm").onsubmit=async e=>{
-e.preventDefault();
-const file=$("docFile").files[0];
-if(!file)return;
-if(file.size>8*1024*1024){
-msg("citizenMsg","حجم الملف يتجاوز 8 ميغابايت","err");
-return;
-}
-if(!["application/pdf","image/png","image/jpeg"].includes(file.type)){
-msg("citizenMsg","يسمح بملفات PDF وPNG وJPG فقط","err");
-return;
-}
-const btn=e.currentTarget.querySelector("button");
-btn.disabled=true;
+e.preventDefault();const file=$("docFile").files[0];if(!file)return;
+if(file.size>8*1024*1024){msg("citizenMsg","حجم الملف يتجاوز 8 ميغابايت","err");return;}
+if(!["application/pdf","image/png","image/jpeg"].includes(file.type)){msg("citizenMsg","يسمح بملفات PDF وPNG وJPG فقط","err");return;}
+const btn=e.currentTarget.querySelector("button");btn.disabled=true;
 try{
-const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const path=user.id+"/"+crypto.randomUUID()+"_"+safe;
-const up=await db.storage.from("citizen-documents").upload(path,file,{
-contentType:file.type,upsert:false
-});
+const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=user.id+"/"+crypto.randomUUID()+"_"+safe;
+const up=await db.storage.from("citizen-documents").upload(path,file,{contentType:file.type,upsert:false});
 if(up.error)throw up.error;
-const ins=await db.from("documents").insert({
-profile_id:user.id,
-file_name:file.name,
-storage_path:path,
-review_status:"pending"
-});
-if(ins.error){
-await db.storage.from("citizen-documents").remove([path]);
-throw ins.error;
-}
-e.currentTarget.reset();
-await loadCitizen();
-msg("citizenMsg","تم رفع المستند بنجاح","ok");
-}catch(err){
-msg("citizenMsg","تعذر رفع المستند: "+err.message,"err");
-}finally{
-btn.disabled=false;
-}
+const ins=await db.from("documents").insert({profile_id:user.id,file_name:file.name,storage_path:path,review_status:"pending"});
+if(ins.error){await db.storage.from("citizen-documents").remove([path]);throw ins.error;}
+e.currentTarget.reset();await loadCitizen();msg("citizenMsg","تم رفع المستند بنجاح","ok");
+}catch(err){msg("citizenMsg","تعذر رفع المستند: "+err.message,"err");}
+finally{btn.disabled=false;}
 };
 
 $("cDocRows").onclick=async e=>{
-const b=e.target.closest(".openOwnDoc");
-if(!b)return;
-const doc=citizen.d.find(x=>x.id===b.dataset.id);
-if(!doc)return;
-const {data,error}=await db.storage.from("citizen-documents")
-.createSignedUrl(doc.storage_path,60);
-if(error)msg("citizenMsg",error.message,"err");
-else window.open(data.signedUrl,"_blank","noopener");
+const b=e.target.closest(".openOwnDoc");if(!b)return;
+const doc=citizen.d.find(x=>x.id===b.dataset.id);if(!doc)return;
+const {data,error}=await db.storage.from("citizen-documents").createSignedUrl(doc.storage_path,60);
+if(error)msg("citizenMsg",error.message,"err");else window.open(data.signedUrl,"_blank","noopener");
 };
 
 $("pdfBtn").onclick=()=>{
-if(!citizen.s.length){
-msg("citizenMsg","لا توجد مرتبات لإصدار الكشف","info");
-return;
-}
-const lines=citizen.s.map(x=>
-`<tr><td>${x.month}</td><td>${x.year}</td>
-<td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td>
-<td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td>
-<td>${esc(statusLabel(x.payment_status))}</td></tr>`
-).join("");
-
+if(!citizen.s.length){msg("citizenMsg","لا توجد مرتبات لإصدار الكشف","info");return;}
+const lines=citizen.s.map(x=>`<tr><td>${x.month}</td><td>${x.year}</td><td>${fmt(x.basic_salary)}</td><td>${fmt(x.allowances)}</td><td>${fmt(x.deductions)}</td><td>${fmt(x.net_salary)}</td><td>${esc(statusLabel(x.payment_status))}</td></tr>`).join("");
 const w=window.open("","_blank");
-if(!w){
-msg("citizenMsg","اسمح بالنوافذ المنبثقة لطباعة الكشف","err");
-return;
-}
-w.document.write(`<!doctype html>
-<html lang="ar" dir="rtl"><meta charset="utf-8">
-<title>كشف المرتب</title>
-<style>
-body{font-family:Tahoma;padding:25px}
-h2{text-align:center}
-table{width:100%;border-collapse:collapse}
-td,th{border:1px solid #aaa;padding:9px}
-</style>
-<h2>منصة المالية الرقمية الليبية</h2>
-<p>كشف المرتب — ${esc(profile.full_name)}</p>
-<table>
-<tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr>
-${lines}
-</table>
-<p>نسخة تجريبية</p>
-<script>window.onload=()=>window.print()<\/script>
-</html>`);
+if(!w){msg("citizenMsg","اسمح بالنوافذ المنبثقة لطباعة الكشف","err");return;}
+w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>كشف المرتب</title><style>body{font-family:Tahoma;padding:25px}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:9px}</style><h2>منصة المالية الرقمية الليبية</h2><p>كشف المرتب — ${esc(profile.full_name)}</p><table><tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr>${lines}</table><p>نسخة تجريبية</p><script>window.onload=()=>window.print()<\/script></html>`);
 w.document.close();
 };
 </script>
