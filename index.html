@@ -1,754 +1,659 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
-  <meta name="description" content="نموذج تجريبي لمنصة الخدمات المالية الرقمية الليبية">
-  <title>المالية الرقمية | بوابة الخدمات</title>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --navy:#101d35;
-      --navy-2:#1b3152;
-      --gold:#c6a45c;
-      --gold-light:#f5ecd8;
-      --ink:#17243a;
-      --muted:#68758a;
-      --surface:#fff;
-      --page:#f3f5f8;
-      --line:#e4e9f0;
-      --radius:16px;
-      font-family:Tahoma,Arial,sans-serif;
-    }
-
-    * {box-sizing:border-box}
-    html {scroll-behavior:smooth}
-    body {
-      margin:0;
-      background:var(--page);
-      color:var(--ink);
-      line-height:1.7;
-    }
-
-    a {color:inherit}
-    button,input {font:inherit}
-    button {cursor:pointer}
-    :focus-visible {outline:3px solid #e0b85f;outline-offset:3px}
-
-    .container {
-      width:min(1120px,calc(100% - 36px));
-      margin-inline:auto;
-    }
-
-    .site-header {
-      background:var(--navy);
-      color:#fff;
-      border-bottom:3px solid var(--gold);
-    }
-
-    .header-inner {
-      min-height:82px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-      padding-block:14px;
-    }
-
-    .brand {
-      display:flex;
-      align-items:center;
-      gap:12px;
-      text-decoration:none;
-    }
-
-    .brand-mark {
-      width:48px;
-      height:48px;
-      display:grid;
-      place-items:center;
-      border:2px solid var(--gold);
-      border-radius:13px;
-      color:var(--gold);
-      font-size:25px;
-      font-weight:700;
-    }
-
-    .brand-name {margin:0;font-size:19px;line-height:1.35}
-    .brand-caption {margin:2px 0 0;color:#d8c38f;font-size:11px}
-
-    .main-nav {display:flex;flex-wrap:wrap;gap:20px}
-    .main-nav a {color:#f4f6fa;text-decoration:none;font-size:14px}
-    .main-nav a:hover {color:#e7c979}
-
-    .hero {
-      color:white;
-      text-align:center;
-      padding:66px 18px 72px;
-      background:radial-gradient(ellipse at 50% 0%,#29466f 0,var(--navy) 70%);
-    }
-
-    .eyebrow {margin:0 0 10px;color:#e4c77e;font-size:13px;font-weight:700}
-    .hero h1 {margin:0 auto 14px;max-width:760px;font-size:clamp(28px,5vw,43px);line-height:1.35}
-    .hero p {max-width:680px;margin:0 auto;color:#d7dfeb;font-size:15px}
-
-    .primary-button {
-      margin-top:20px;
-      padding:12px 26px;
-      border:0;
-      border-radius:9px;
-      background:var(--gold);
-      color:var(--navy);
-      font-weight:700;
-    }
-
-    .primary-button:hover {background:#d9bb77}
-
-    main {padding-block:42px 55px}
-    .section {margin-top:36px}
-    .section:first-child {margin-top:0}
-    .section-heading {margin-bottom:18px}
-    .section-heading h2 {margin:0;color:var(--navy);font-size:24px}
-    .section-heading p {margin:4px 0 0;color:var(--muted);font-size:13px}
-
-    .stats {
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:14px;
-    }
-
-    .stat-card {
-      padding:18px;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-inline-start:4px solid var(--gold);
-      border-radius:12px;
-    }
-
-    .stat-card span {color:var(--muted);font-size:13px}
-    .stat-card strong {display:block;margin-top:5px;color:var(--navy);font-size:18px}
-
-    .service-tools {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      margin-bottom:16px;
-    }
-
-    .search-wrap {width:min(100%,340px)}
-    .search-wrap label {display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
-    .search-wrap input {
-      width:100%;
-      min-height:44px;
-      padding:9px 12px;
-      border:1px solid #ccd5e1;
-      border-radius:9px;
-      background:#fff;
-      color:var(--ink);
-    }
-
-    .services {
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:16px;
-    }
-
-    .service-card {
-      display:flex;
-      flex-direction:column;
-      align-items:flex-start;
-      min-height:225px;
-      padding:20px;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      transition:transform .18s ease,border-color .18s ease;
-    }
-
-    .service-card:hover {transform:translateY(-3px);border-color:var(--gold)}
-    .service-icon {
-      display:grid;
-      place-items:center;
-      width:48px;
-      height:48px;
-      margin-bottom:12px;
-      border-radius:13px;
-      background:var(--gold-light);
-      font-size:24px;
-    }
-
-    .service-card h3 {margin:0 0 6px;color:var(--navy);font-size:16px}
-    .service-card p {margin:0 0 16px;color:var(--muted);font-size:12px}
-    .service-card button {
-      margin-top:auto;
-      padding:9px 14px;
-      border:0;
-      border-radius:8px;
-      background:var(--navy);
-      color:white;
-      font-size:13px;
-    }
-
-    .service-card button:hover {background:var(--navy-2)}
-    .empty-state {
-      display:none;
-      padding:20px;
-      text-align:center;
-      color:var(--muted);
-      background:#fff;
-      border:1px dashed #cbd4e0;
-      border-radius:12px;
-    }
-
-    .notice {
-      margin-top:20px;
-      padding:17px 19px;
-      border:1px solid #e8d7ad;
-      border-radius:12px;
-      background:#fff9eb;
-      color:#66532b;
-      font-size:13px;
-    }
-
-    .status-box {
-      margin-bottom:18px;
-      padding:14px;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:10px;
-      font-size:13px;
-    }
-
-    .table-wrap {
-      overflow-x:auto;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:12px;
-    }
-
-    table {
-      width:100%;
-      min-width:560px;
-      border-collapse:collapse;
-      text-align:right;
-      font-size:13px;
-    }
-
-    th {
-      padding:12px 10px;
-      background:#f5f7fa;
-      color:var(--navy);
-      border-bottom:2px solid var(--line);
-    }
-
-    td {padding:11px 10px;border-bottom:1px solid var(--line)}
-    tr:last-child td {border-bottom:0}
-
-    .table-section {margin-top:25px}
-    .table-section h3 {color:var(--navy);font-size:17px}
-
-    .site-footer {
-      padding:27px 16px;
-      background:var(--navy);
-      color:#d5deeb;
-      text-align:center;
-      font-size:12px;
-    }
-
-    .site-footer strong {color:#e1c47c}
-    .site-footer p {margin:4px 0 0}
-
-    dialog {
-      width:min(440px,calc(100% - 30px));
-      padding:0;
-      border:1px solid #dce2eb;
-      border-radius:16px;
-      color:var(--ink);
-      box-shadow:0 20px 70px #0004;
-    }
-
-    dialog::backdrop {background:#081326aa}
-    .dialog-content {padding:24px}
-    .dialog-content h2 {margin:0 0 8px;color:var(--navy);font-size:20px}
-    .dialog-content p {margin:0;color:var(--muted);font-size:14px}
-    .dialog-actions {display:flex;justify-content:flex-start;margin-top:20px}
-    .dialog-actions button {
-      padding:9px 18px;
-      border:0;
-      border-radius:8px;
-      background:var(--navy);
-      color:#fff;
-    }
-
-    @media(max-width:850px) {
-      .services {grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-
-    @media(max-width:600px) {
-      .container {width:min(100% - 28px,520px)}
-      .header-inner {align-items:flex-start;flex-direction:column;gap:12px}
-      .main-nav {gap:15px}
-      .hero {padding:48px 18px 54px}
-      .stats {grid-template-columns:1fr}
-      .service-tools {align-items:stretch;flex-direction:column}
-      .search-wrap {width:100%}
-      .services {grid-template-columns:1fr}
-      .service-card {min-height:0}
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto}
-      *,*::before,*::after {
-        transition-duration:.01ms!important;
-        animation-duration:.01ms!important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>منصة المالية الرقمية الليبية</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+ --navy:#101d35;--navy2:#1a2e4d;--gold:#c5a365;
+ --bg:#f3f5f8;--white:#fff;--text:#202c40;
+ --muted:#7b8798;--border:#e6eaf0;--red:#b74444;
+ --green:#25815a;--shadow:0 5px 20px #15243b0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--gold);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:bold;color:#e1c17f}
+.brand small{display:block;color:#c3ccda;font-size:11px;font-weight:normal;margin-top:7px}
+.header-actions{display:flex;align-items:center;gap:12px;font-size:13px}
+main{max-width:1300px;margin:25px auto;padding:0 16px}
+.panel{background:white;border-radius:14px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.login{max-width:440px;margin:65px auto}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px}
+p{line-height:1.8}
+.muted{color:var(--muted);font-size:13px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;margin-bottom:7px}
+.primary{background:var(--navy)}
+.secondary{background:#e9edf3;color:var(--navy)}
+.danger{background:var(--red)}
+.success{background:var(--green)}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
+.stat span{font-size:13px;color:var(--muted)}
+.stat strong{display:block;font-size:27px;margin-top:12px;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tabs button{background:#edf0f5;color:var(--navy);font-size:13px}
+.tabs button.active{background:var(--navy);color:white}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px;margin:15px 0 22px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{text-align:right;padding:13px 11px;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f6f7f9;color:#5c687b;white-space:nowrap}
+td{color:#344156}
+.status{display:inline-block;background:#edf1f5;padding:5px 9px;border-radius:20px;font-size:11px}
+.notice{padding:12px;border-radius:9px;margin:12px 0;font-size:13px;white-space:pre-wrap;line-height:1.7}
+.notice.error{background:#fff0f0;color:#a42e2e}
+.notice.ok{background:#edf8f1;color:#23734d}
+.notice.info{background:#edf3fb;color:#294c78}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input{max-width:300px}
+footer{text-align:center;color:#8490a2;padding:30px;font-size:12px}
+.small-btn{padding:7px 10px;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+#globalMessage{margin-bottom:15px}
+@media(max-width:600px){
+ header{padding:16px}
+ .brand{font-size:17px}
+ .panel{padding:16px}
+ .login{margin:28px auto}
+ .header-actions{width:100%;justify-content:space-between}
+ .stat strong{font-size:23px}
+}
+</style>
 </head>
-
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="#home">
-      <span class="brand-mark">م</span>
-      <span>
-        <span class="brand-name">المالية الرقمية</span>
-        <span class="brand-caption">نموذج أولي للخدمات المالية للمواطن</span>
-      </span>
-    </a>
-
-    <nav class="main-nav">
-      <a href="#home">الرئيسية</a>
-      <a href="#services">الخدمات</a>
-      <a href="#database">قاعدة البيانات</a>
-      <a href="#about">عن النموذج</a>
-    </nav>
-  </div>
+<header>
+ <div class="brand">
+  المالية الرقمية الليبية
+  <small>منصة الخدمات المالية والإدارية — النسخة التجريبية</small>
+ </div>
+ <div id="userArea" class="header-actions hidden">
+  <span id="userName"></span>
+  <button id="logoutBtn" class="danger">تسجيل الخروج</button>
+ </div>
 </header>
 
-<section class="hero" id="home">
-  <p class="eyebrow">نحو خدمات رقمية أكثر سهولة</p>
-  <h1>خدماتك المالية في مكان واحد</h1>
-  <p>منصة تجريبية لاستعراض الخدمات المالية ومتابعة البيانات التجريبية.</p>
-  <button class="primary-button" id="exploreButton" type="button">استكشف الخدمات</button>
+<main>
+
+<section id="loginSection" class="panel login">
+ <h2>تسجيل دخول الإدارة</h2>
+ <p class="muted">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
+ <form id="loginForm">
+  <div class="field">
+   <label for="email">البريد الإلكتروني</label>
+   <input id="email" type="email" required autocomplete="username">
+  </div>
+  <div class="field">
+   <label for="password">كلمة المرور</label>
+   <input id="password" type="password" required autocomplete="current-password">
+  </div>
+  <button id="loginBtn" class="primary" style="width:100%">تسجيل الدخول</button>
+ </form>
+ <div id="loginMessage" aria-live="polite"></div>
 </section>
 
-<main class="container">
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="toolbar">
+   <div>
+    <h2>لوحة التحكم الرئيسية</h2>
+    <p class="muted">إدارة ومتابعة الخدمات والبيانات المالية.</p>
+   </div>
+   <button id="refreshBtn" class="primary">تحديث البيانات</button>
+  </div>
+  <div id="globalMessage" aria-live="polite"></div>
+ </div>
 
-  <section class="section">
-    <div class="section-heading">
-      <h2>نظرة عامة</h2>
-      <p>معلومات تعريفية عن هذه النسخة التجريبية</p>
-    </div>
+ <div class="grid">
+  <div class="stat"><span>الجهات الحكومية</span><strong id="countOrgs">—</strong></div>
+  <div class="stat"><span>الموظفون</span><strong id="countEmployees">—</strong></div>
+  <div class="stat"><span>سجلات المرتبات</span><strong id="countSalaries">—</strong></div>
+  <div class="stat"><span>العلاوات</span><strong id="countAllowances">—</strong></div>
+  <div class="stat"><span>الإفراجات المالية</span><strong id="countReleases">—</strong></div>
+  <div class="stat"><span>طلبات المواطنين</span><strong id="countRequests">—</strong></div>
+ </div>
 
-    <div class="stats">
-      <div class="stat-card">
-        <span>الخدمات المعروضة</span>
-        <strong>4 خدمات</strong>
-      </div>
-      <div class="stat-card">
-        <span>نوع النسخة</span>
-        <strong>نموذج تجريبي</strong>
-      </div>
-      <div class="stat-card">
-        <span>قاعدة البيانات</span>
-        <strong id="connectionStatus">جاري الفحص</strong>
-      </div>
-    </div>
+ <div class="panel">
+  <nav class="tabs" aria-label="أقسام الإدارة">
+   <button class="active" data-tab="overview">الرئيسية</button>
+   <button data-tab="organizations">الجهات</button>
+   <button data-tab="employees">الموظفون</button>
+   <button data-tab="salaries">المرتبات</button>
+   <button data-tab="allowances">العلاوات</button>
+   <button data-tab="releases">الإفراجات</button>
+   <button data-tab="requests">طلبات المواطنين</button>
+  </nav>
+
+  <section id="overview" class="tabcontent">
+   <h2>مرحباً بك في لوحة الإدارة</h2>
+   <p class="muted">استخدم الأقسام أعلاه لمتابعة وإدارة بيانات المنصة التجريبية.</p>
+   <div class="notice info">هذه نسخة تجريبية تستخدم بيانات وهمية. لا تدخل بيانات مواطنين حقيقية.</div>
   </section>
 
-  <section class="section" id="services">
-    <div class="section-heading">
-      <h2>بوابة الخدمات</h2>
-      <p>اختر إحدى الخدمات للتعرف عليها</p>
-    </div>
-
-    <div class="service-tools">
-      <strong>الخدمات المتاحة في النموذج</strong>
-      <div class="search-wrap">
-        <label for="serviceSearch">البحث عن خدمة</label>
-        <input id="serviceSearch" type="search" placeholder="ابحث عن خدمة">
-      </div>
-    </div>
-
-    <div class="services" id="serviceList">
-
-      <article class="service-card" data-search="المرتب الرواتب">
-        <span class="service-icon">💳</span>
-        <h3>الاستعلام عن المرتب</h3>
-        <p>عرض سجلات المرتبات التجريبية.</p>
-        <button type="button" data-title="الاستعلام عن المرتب"
-          data-description="يمكنك مراجعة سجلات المرتبات التجريبية في قسم قاعدة البيانات.">
-          استعراض الخدمة
-        </button>
-      </article>
-
-      <article class="service-card" data-search="الإفراجات المالية">
-        <span class="service-icon">📋</span>
-        <h3>متابعة الإفراجات المالية</h3>
-        <p>متابعة بيانات الإفراجات التجريبية.</p>
-        <button type="button" data-title="الإفراجات المالية"
-          data-description="هذه بيانات إفراجات وهمية لأغراض تجربة المنصة فقط.">
-          استعراض الخدمة
-        </button>
-      </article>
-
-      <article class="service-card" data-search="المستندات الطلبات">
-        <span class="service-icon">📁</span>
-        <h3>المستندات والطلبات</h3>
-        <p>تصور لخدمة متابعة الطلبات والمستندات.</p>
-        <button type="button" data-title="المستندات والطلبات"
-          data-description="هذه الخدمة في مرحلة التصميم ولم يتم تفعيل رفع المستندات.">
-          استعراض الخدمة
-        </button>
-      </article>
-
-      <article class="service-card" data-search="سلم المرتبات الدرجة">
-        <span class="service-icon">🧮</span>
-        <h3>محاكي سلم المرتبات</h3>
-        <p>تصور لأداة حسابية مستقبلية.</p>
-        <button type="button" data-title="محاكي سلم المرتبات"
-          data-description="لم تتم إضافة معادلات رسمية معتمدة إلى المحاكي بعد.">
-          استعراض الخدمة
-        </button>
-      </article>
-
-    </div>
-
-    <p class="empty-state" id="emptyState">لا توجد خدمة مطابقة.</p>
+  <section id="organizations" class="tabcontent hidden">
+   <h2>إدارة الجهات الحكومية</h2>
+   <form id="orgForm" class="formgrid">
+    <input name="name" placeholder="اسم الجهة" required maxlength="150">
+    <input name="organization_type" placeholder="نوع الجهة" required maxlength="100">
+    <button>إضافة جهة</button>
+   </form>
+   <div class="toolbar">
+    <strong>قائمة الجهات</strong>
+    <input id="orgSearch" placeholder="بحث عن جهة...">
+   </div>
+   <div class="table-wrap">
+    <table><thead><tr><th>اسم الجهة</th><th>النوع</th><th>تاريخ الإنشاء</th></tr></thead><tbody id="orgRows"></tbody></table>
+   </div>
   </section>
 
-  <section class="section" id="database">
-    <div class="section-heading">
-      <h2>قاعدة البيانات</h2>
-      <p>عرض البيانات التجريبية المحفوظة في Supabase</p>
-    </div>
-
-    <div class="status-box" id="dbStatus">جاري الاتصال بقاعدة البيانات...</div>
-
-    <div class="stats">
-      <div class="stat-card">
-        <span>الجهات التجريبية</span>
-        <strong id="orgCount">—</strong>
-      </div>
-      <div class="stat-card">
-        <span>الموظفون</span>
-        <strong id="employeeCount">—</strong>
-      </div>
-      <div class="stat-card">
-        <span>سجلات المرتبات</span>
-        <strong id="salaryCount">—</strong>
-      </div>
-    </div>
-
-    <div id="databaseResults"></div>
-
-    <button class="primary-button" id="refreshDatabase" type="button">
-      تحديث البيانات
-    </button>
+  <section id="employees" class="tabcontent hidden">
+   <h2>إدارة الموظفين</h2>
+   <form id="employeeForm" class="formgrid">
+    <input name="employee_number" placeholder="الرقم الوظيفي" required maxlength="60">
+    <input name="job_title" placeholder="المسمى الوظيفي" maxlength="100">
+    <input name="grade" placeholder="الدرجة الوظيفية" maxlength="50">
+    <select name="organization_id" id="employeeOrg" required><option value="">اختر الجهة</option></select>
+    <button>إضافة موظف</button>
+   </form>
+   <div class="toolbar">
+    <strong>قائمة الموظفين</strong>
+    <input id="employeeSearch" placeholder="بحث عن موظف...">
+   </div>
+   <div class="table-wrap">
+    <table><thead><tr><th>الرقم الوظيفي</th><th>المسمى</th><th>الدرجة</th><th>الجهة</th><th>الحالة</th></tr></thead><tbody id="employeeRows"></tbody></table>
+   </div>
   </section>
 
-  <section class="notice" id="about">
-    <strong>تنويه:</strong>
-    هذه منصة تجريبية مستقلة وليست موقعاً حكومياً رسمياً.
-    البيانات المعروضة وهمية ومخصصة للاختبار فقط.
-    لا تُدخل بيانات شخصية أو مالية حقيقية.
+  <section id="salaries" class="tabcontent hidden">
+   <h2>إدارة المرتبات</h2>
+   <form id="salaryForm" class="formgrid">
+    <select name="employee_id" id="salaryEmployee" required><option value="">اختر الموظف</option></select>
+    <input name="month" type="number" min="1" max="12" placeholder="الشهر" required>
+    <input name="year" type="number" min="2020" max="2100" placeholder="السنة" required>
+    <input name="basic_salary" type="number" min="0" step="0.01" placeholder="الراتب الأساسي" required>
+    <input name="allowances" type="number" min="0" step="0.01" placeholder="العلاوات" value="0">
+    <input name="deductions" type="number" min="0" step="0.01" placeholder="الاستقطاعات" value="0">
+    <button>إضافة سجل مرتب</button>
+   </form>
+   <div class="table-wrap">
+    <table><thead><tr><th>الموظف</th><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="salaryRows"></tbody></table>
+   </div>
   </section>
 
+  <section id="allowances" class="tabcontent hidden">
+   <h2>إدارة العلاوات</h2>
+   <form id="allowanceForm" class="formgrid">
+    <select name="employee_id" id="allowanceEmployee" required><option value="">اختر الموظف</option></select>
+    <input name="allowance_type" placeholder="نوع العلاوة" required maxlength="100">
+    <input name="amount" type="number" min="0" step="0.01" placeholder="قيمة العلاوة" required>
+    <button>إضافة علاوة</button>
+   </form>
+   <div class="table-wrap">
+    <table><thead><tr><th>الموظف</th><th>نوع العلاوة</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody id="allowanceRows"></tbody></table>
+   </div>
+  </section>
+
+  <section id="releases" class="tabcontent hidden">
+   <h2>الإفراجات المالية</h2>
+   <form id="releaseForm" class="formgrid">
+    <select name="organization_id" id="releaseOrg" required><option value="">اختر الجهة</option></select>
+    <input name="release_number" placeholder="رقم الإفراج" maxlength="80">
+    <input name="amount" type="number" min="0" step="0.01" placeholder="القيمة" required>
+    <input name="release_date" type="date">
+    <input name="notes" placeholder="ملاحظات" maxlength="500">
+    <button>إضافة إفراج</button>
+   </form>
+   <div class="table-wrap">
+    <table><thead><tr><th>رقم الإفراج</th><th>الجهة</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="releaseRows"></tbody></table>
+   </div>
+  </section>
+
+  <section id="requests" class="tabcontent hidden">
+   <h2>طلبات المواطنين</h2>
+   <div class="table-wrap">
+    <table><thead><tr><th>نوع الطلب</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="requestRows"></tbody></table>
+   </div>
+  </section>
+ </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <strong>المالية الرقمية</strong>
-  <p>نموذج أولي لمشروع الخدمات المالية الرقمية</p>
-  <p>© <span id="year">2026</span> — نسخة تجريبية</p>
-</footer>
-
-<dialog id="serviceDialog">
-  <div class="dialog-content">
-    <h2 id="dialogTitle">تفاصيل الخدمة</h2>
-    <p id="dialogDescription"></p>
-    <div class="dialog-actions">
-      <button type="button" id="closeDialog">إغلاق</button>
-    </div>
-  </div>
-</dialog>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>منصة المالية الرقمية الليبية — نسخة تجريبية تعليمية</footer>
 
 <script>
 "use strict";
 
-/* إعداد الاتصال بقاعدة البيانات */
+/* إعداد الاتصال */
 const SUPABASE_URL = "https://noiqgmlkkaxdinawylgs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Fn73hyGWfdZqXZZcngxcfA_dIScW4g9";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* عناصر الصفحة */
-const exploreButton = document.getElementById("exploreButton");
-const serviceSearch = document.getElementById("serviceSearch");
-const serviceCards = Array.from(document.querySelectorAll(".service-card"));
-const emptyState = document.getElementById("emptyState");
-const serviceDialog = document.getElementById("serviceDialog");
-const dialogTitle = document.getElementById("dialogTitle");
-const dialogDescription = document.getElementById("dialogDescription");
-const closeDialogButton = document.getElementById("closeDialog");
+const $ = id => document.getElementById(id);
 
-/* التنقل */
-exploreButton.addEventListener("click", () => {
-  document.getElementById("services").scrollIntoView({behavior:"smooth"});
+let profile = null;
+let orgs = [];
+let employees = [];
+let loading = false;
+let activeUserId = null;
+let authVersion = 0;
+
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+
+const money = value => Number(value || 0).toLocaleString("ar-LY", {
+ maximumFractionDigits:2
 });
 
-/* تفاصيل الخدمات */
-serviceCards.forEach(card => {
-  const button = card.querySelector("button");
+function showMessage(message, type="info", target="globalMessage") {
+ const box = $(target);
+ if (!box) return;
+ box.className = "notice " + type;
+ box.textContent = message;
+ box.classList.remove("hidden");
+}
 
-  button.addEventListener("click", () => {
-    dialogTitle.textContent = button.dataset.title;
-    dialogDescription.textContent = button.dataset.description;
+function clearMessage(target="globalMessage") {
+ const box = $(target);
+ if (box) {
+  box.textContent = "";
+  box.className = "";
+ }
+}
 
-    if (typeof serviceDialog.showModal === "function") {
-      serviceDialog.showModal();
-    } else {
-      alert(dialogTitle.textContent + "\n" + dialogDescription.textContent);
-    }
+function setButtonLoading(button, active, activeText="جارٍ التنفيذ...") {
+ if (!button) return;
+ if (active) {
+  button.dataset.oldText = button.textContent;
+  button.textContent = activeText;
+  button.disabled = true;
+ } else {
+  button.textContent = button.dataset.oldText || button.textContent;
+  button.disabled = false;
+ }
+}
+
+function showLogin(message="") {
+ $("loginSection").classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+ $("userArea").classList.add("hidden");
+ $("password").value = "";
+ if (message) showMessage(message,"error","loginMessage");
+}
+
+function showDashboard() {
+ $("loginSection").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("userArea").classList.remove("hidden");
+ $("userName").textContent = (profile?.full_name || "مدير النظام") +
+  " — " + (profile?.role || "");
+}
+
+/* تسجيل الدخول */
+async function login(event) {
+ event.preventDefault();
+ const button = $("loginBtn");
+ setButtonLoading(button,true,"جارٍ تسجيل الدخول...");
+ clearMessage("loginMessage");
+
+ try {
+  const { error } = await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
   });
+  if (error) throw error;
+ } catch(error) {
+  showMessage("تعذر تسجيل الدخول: " + error.message,"error","loginMessage");
+ } finally {
+  setButtonLoading(button,false);
+ }
+}
+
+async function logout() {
+ try {
+  const {error} = await db.auth.signOut();
+  if(error) throw error;
+  profile = null;
+  activeUserId = null;
+  showLogin("تم تسجيل الخروج.");
+ } catch(error) {
+  showMessage("تعذر تسجيل الخروج: " + error.message,"error");
+ }
+}
+
+/* فحص صلاحية المستخدم */
+async function loadUserSession(session) {
+ const version = ++authVersion;
+ const user = session?.user;
+
+ if (!user) {
+  profile = null;
+  activeUserId = null;
+  showLogin();
+  return;
+ }
+
+ if (activeUserId === user.id && profile) {
+  return;
+ }
+
+ activeUserId = user.id;
+ profile = null;
+
+ const {data,error} = await db
+  .from("profiles")
+  .select("id,full_name,role,organization_id")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if (version !== authVersion) return;
+
+ if (error || !data) {
+  await db.auth.signOut();
+  showLogin("تعذر قراءة ملف الحساب. تأكد من وجود سجل المستخدم في جدول profiles.");
+  return;
+ }
+
+ if (!["super_admin","ministry_admin","entity_admin"].includes(data.role)) {
+  await db.auth.signOut();
+  showLogin("هذا الحساب لا يملك صلاحية دخول لوحة الإدارة.");
+  return;
+ }
+
+ profile = data;
+ showDashboard();
+ await refreshAll();
+}
+
+/* تحميل البيانات */
+async function getRows(table, columns="*") {
+ const {data,error} = await db.from(table)
+  .select(columns)
+  .limit(200);
+
+ if(error) throw error;
+ return data || [];
+}
+
+function setTableRows(id, html, colspan=5) {
+ const body = $(id);
+ if (!html) {
+  body.innerHTML = `<tr><td colspan="${colspan}" class="empty">لا توجد بيانات متاحة</td></tr>`;
+ } else {
+  body.innerHTML = html;
+ }
+}
+
+function orgName(id) {
+ return orgs.find(item => item.id === id)?.name || "—";
+}
+
+function employeeName(id) {
+ return employees.find(item => item.id === id)?.employee_number || "—";
+}
+
+function updateSelect(id, items, labelFn) {
+ const select = $(id);
+ const previous = select.value;
+ select.innerHTML = '<option value="">اختر</option>' +
+  items.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(labelFn(item))}</option>`).join("");
+
+ if(items.some(item => item.id === previous)) {
+  select.value = previous;
+ }
+}
+
+async function refreshAll() {
+ if (loading) return;
+ loading = true;
+
+ try {
+  showMessage("جارٍ تحميل بيانات المنصة...");
+  const results = await Promise.all([
+   getRows("organizations"),
+   getRows("employees"),
+   getRows("salary_records"),
+   getRows("allowances"),
+   getRows("financial_releases"),
+   getRows("citizen_requests")
+  ]);
+
+  [orgs,employees] = results;
+  const salaries = results[2];
+  const allowances = results[3];
+  const releases = results[4];
+  const requests = results[5];
+
+  $("countOrgs").textContent = orgs.length;
+  $("countEmployees").textContent = employees.length;
+  $("countSalaries").textContent = salaries.length;
+  $("countAllowances").textContent = allowances.length;
+  $("countReleases").textContent = releases.length;
+  $("countRequests").textContent = requests.length;
+
+  setTableRows("orgRows",orgs.map(x=>`
+   <tr>
+    <td>${escapeHTML(x.name)}</td>
+    <td>${escapeHTML(x.organization_type)}</td>
+    <td>${escapeHTML((x.created_at||"").slice(0,10))}</td>
+   </tr>`).join(""),3);
+
+  setTableRows("employeeRows",employees.map(x=>`
+   <tr>
+    <td>${escapeHTML(x.employee_number)}</td>
+    <td>${escapeHTML(x.job_title)}</td>
+    <td>${escapeHTML(x.grade)}</td>
+    <td>${escapeHTML(orgName(x.organization_id))}</td>
+    <td><span class="status">${escapeHTML(x.employment_status)}</span></td>
+   </tr>`).join(""),5);
+
+  setTableRows("salaryRows",salaries.map(x=>`
+   <tr>
+    <td>${escapeHTML(employeeName(x.employee_id))}</td>
+    <td>${escapeHTML(x.month)}</td>
+    <td>${escapeHTML(x.year)}</td>
+    <td>${money(x.basic_salary)}</td>
+    <td>${money(x.allowances)}</td>
+    <td>${money(x.deductions)}</td>
+    <td>${money(x.net_salary)}</td>
+    <td>${escapeHTML(x.payment_status)}</td>
+   </tr>`).join(""),8);
+
+  setTableRows("allowanceRows",allowances.map(x=>`
+   <tr>
+    <td>${escapeHTML(employeeName(x.employee_id))}</td>
+    <td>${escapeHTML(x.allowance_type)}</td>
+    <td>${money(x.amount)}</td>
+    <td>${escapeHTML(x.status)}</td>
+   </tr>`).join(""),4);
+
+  setTableRows("releaseRows",releases.map(x=>`
+   <tr>
+    <td>${escapeHTML(x.release_number)}</td>
+    <td>${escapeHTML(orgName(x.organization_id))}</td>
+    <td>${money(x.amount)}</td>
+    <td>${escapeHTML(x.release_date)}</td>
+    <td>${escapeHTML(x.status)}</td>
+   </tr>`).join(""),5);
+
+  setTableRows("requestRows",requests.map(x=>`
+   <tr>
+    <td>${escapeHTML(x.request_type)}</td>
+    <td>${escapeHTML(x.description)}</td>
+    <td>${escapeHTML(x.status)}</td>
+    <td>${escapeHTML((x.created_at||"").slice(0,10))}</td>
+    <td>
+     <button class="small-btn request-action" data-id="${escapeHTML(x.id)}" data-status="under_review">قيد المراجعة</button>
+     <button class="small-btn success request-action" data-id="${escapeHTML(x.id)}" data-status="completed">مكتمل</button>
+    </td>
+   </tr>`).join(""),5);
+
+  updateSelect("employeeOrg",orgs,x=>x.name);
+  updateSelect("releaseOrg",orgs,x=>x.name);
+  updateSelect("salaryEmployee",employees,x=>x.employee_number+" — "+(x.job_title||""));
+  updateSelect("allowanceEmployee",employees,x=>x.employee_number+" — "+(x.job_title||""));
+
+  clearMessage();
+ } catch(error) {
+  showMessage("تعذر تحميل البيانات. تحقق من صلاحيات قاعدة البيانات والاتصال.\n" + error.message,"error");
+ } finally {
+  loading = false;
+ }
+}
+
+/* إضافة السجلات */
+async function submitInsert(formId, table, convert) {
+ const form = $(formId);
+
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if (!profile) {
+   showMessage("انتهت الجلسة. سجّل الدخول مجدداً.","error");
+   return;
+  }
+
+  const button = form.querySelector('button[type="submit"],button:not([type])');
+  setButtonLoading(button,true);
+
+  try {
+   const formData = Object.fromEntries(new FormData(form).entries());
+   const record = convert(formData);
+   const {error} = await db.from(table).insert(record);
+   if(error) throw error;
+
+   form.reset();
+   await refreshAll();
+   showMessage("تمت إضافة السجل بنجاح.","ok");
+  } catch(error) {
+   showMessage("لم تتم الإضافة: " + error.message,"error");
+  } finally {
+   setButtonLoading(button,false);
+  }
+ });
+}
+
+submitInsert("orgForm","organizations",data=>({
+ name:data.name.trim(),
+ organization_type:data.organization_type.trim()
+}));
+
+submitInsert("employeeForm","employees",data=>({
+ employee_number:data.employee_number.trim(),
+ job_title:data.job_title.trim() || null,
+ grade:data.grade.trim() || null,
+ organization_id:data.organization_id
+}));
+
+submitInsert("salaryForm","salary_records",data=>({
+ employee_id:data.employee_id,
+ month:Number(data.month),
+ year:Number(data.year),
+ basic_salary:Number(data.basic_salary),
+ allowances:Number(data.allowances || 0),
+ deductions:Number(data.deductions || 0),
+ payment_status:"pending"
+}));
+
+submitInsert("allowanceForm","allowances",data=>({
+ employee_id:data.employee_id,
+ allowance_type:data.allowance_type.trim(),
+ amount:Number(data.amount),
+ status:"pending"
+}));
+
+submitInsert("releaseForm","financial_releases",data=>({
+ organization_id:data.organization_id,
+ release_number:data.release_number.trim() || null,
+ amount:Number(data.amount),
+ release_date:data.release_date || null,
+ notes:data.notes.trim() || null,
+ status:"pending"
+}));
+
+/* تحديث حالة الطلب */
+$("requestRows").addEventListener("click",async event=>{
+ const button = event.target.closest(".request-action");
+ if(!button) return;
+
+ button.disabled = true;
+ try {
+  const {error} = await db.from("citizen_requests")
+   .update({status:button.dataset.status})
+   .eq("id",button.dataset.id);
+
+  if(error) throw error;
+  await refreshAll();
+  showMessage("تم تحديث حالة الطلب.","ok");
+ } catch(error) {
+  showMessage("تعذر تحديث الطلب: " + error.message,"error");
+ } finally {
+  button.disabled = false;
+ }
 });
 
-closeDialogButton.addEventListener("click", () => serviceDialog.close());
-
-serviceDialog.addEventListener("click", event => {
-  if (event.target === serviceDialog) serviceDialog.close();
+/* التنقل بين الأقسام */
+document.querySelectorAll("[data-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-tab]").forEach(item=>item.classList.remove("active"));
+  document.querySelectorAll(".tabcontent").forEach(item=>item.classList.add("hidden"));
+  button.classList.add("active");
+  $(button.dataset.tab).classList.remove("hidden");
+ });
 });
 
 /* البحث */
-serviceSearch.addEventListener("input", () => {
-  const query = serviceSearch.value.trim().toLocaleLowerCase("ar");
-  let visibleCount = 0;
-
-  serviceCards.forEach(card => {
-    const content = (card.dataset.search + " " + card.textContent)
-      .toLocaleLowerCase("ar");
-
-    const matches = content.includes(query);
-    card.hidden = !matches;
-    if (matches) visibleCount++;
+function addSearch(inputId,tableBodyId) {
+ $(inputId).addEventListener("input",event=>{
+  const query = event.target.value.trim().toLowerCase();
+  $(tableBodyId).querySelectorAll("tr").forEach(row=>{
+   row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
   });
+ });
+}
+addSearch("orgSearch","orgRows");
+addSearch("employeeSearch","employeeRows");
 
-  emptyState.style.display = visibleCount === 0 ? "block" : "none";
+/* الأحداث */
+$("loginForm").addEventListener("submit",login);
+$("logoutBtn").addEventListener("click",logout);
+$("refreshBtn").addEventListener("click",refreshAll);
+
+/*
+ نستخدم مستمع الجلسة بدون تنفيذ عمليات Supabase
+ داخل callback مباشرة، لتجنب تعارض عمليات المصادقة.
+*/
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT") {
+  profile = null;
+  activeUserId = null;
+  authVersion++;
+  showLogin();
+  return;
+ }
+
+ if(session && (
+  event==="INITIAL_SESSION" ||
+  event==="SIGNED_IN" ||
+  event==="TOKEN_REFRESHED" ||
+  event==="USER_UPDATED"
+ )) {
+  Promise.resolve().then(()=>loadUserSession(session));
+ }
 });
-
-/* أدوات عرض البيانات */
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-function money(value) {
-  return Number(value || 0).toLocaleString("ar-LY") + " د.ل";
-}
-
-function makeTable(title, headers, rows) {
-  return `
-    <div class="table-section">
-      <h3>${escapeHTML(title)}</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              ${headers.map(header => `<th>${escapeHTML(header)}</th>`).join("")}
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.length ? rows.map(row => `
-              <tr>
-                ${row.map(cell => `<td>${escapeHTML(cell)}</td>`).join("")}
-              </tr>
-            `).join("") : `
-              <tr>
-                <td colspan="${headers.length}">لا توجد بيانات متاحة</td>
-              </tr>
-            `}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-/* تحميل البيانات من Supabase */
-async function loadDatabase() {
-  const status = document.getElementById("dbStatus");
-  const resultsContainer = document.getElementById("databaseResults");
-  const connectionStatus = document.getElementById("connectionStatus");
-  const refreshButton = document.getElementById("refreshDatabase");
-
-  status.textContent = "جاري تحميل البيانات...";
-  resultsContainer.innerHTML = "";
-  refreshButton.disabled = true;
-
-  try {
-    const results = await Promise.all([
-      supabaseClient
-        .from("organizations")
-        .select("id,name,organization_type")
-        .like("name", "جهة تجريبية%"),
-
-      supabaseClient
-        .from("employees")
-        .select("id,employee_number,organization_id,job_title,grade,employment_status")
-        .like("employee_number", "DEMO-%"),
-
-      supabaseClient
-        .from("salary_records")
-        .select("employee_id,month,year,basic_salary,allowances,deductions,net_salary,payment_status"),
-
-      supabaseClient
-        .from("allowances")
-        .select("employee_id,allowance_type,amount,status"),
-
-      supabaseClient
-        .from("financial_releases")
-        .select("release_number,amount,release_date,status,notes")
-        .like("release_number", "DEMO-REL-%")
-    ]);
-
-    const errors = results.filter(result => result.error);
-
-    if (errors.length) {
-      throw new Error(errors.map(item => item.error.message).join(" | "));
-    }
-
-    const [
-      organizationsResult,
-      employeesResult,
-      salariesResult,
-      allowancesResult,
-      releasesResult
-    ] = results;
-
-    const organizations = organizationsResult.data || [];
-    const employees = employeesResult.data || [];
-    const salaries = salariesResult.data || [];
-    const allowances = allowancesResult.data || [];
-    const releases = releasesResult.data || [];
-
-    document.getElementById("orgCount").textContent = organizations.length;
-    document.getElementById("employeeCount").textContent = employees.length;
-    document.getElementById("salaryCount").textContent = salaries.length;
-
-    const employeeNumbers = {};
-
-    employees.forEach(employee => {
-      employeeNumbers[employee.id] = employee.employee_number;
-    });
-
-    resultsContainer.innerHTML =
-      makeTable(
-        "الجهات التجريبية",
-        ["اسم الجهة","نوع الجهة"],
-        organizations.map(item => [
-          item.name,
-          item.organization_type
-        ])
-      ) +
-
-      makeTable(
-        "الموظفون",
-        ["الرقم الوظيفي","المسمى الوظيفي","الدرجة","الحالة"],
-        employees.map(item => [
-          item.employee_number,
-          item.job_title || "—",
-          item.grade || "—",
-          item.employment_status
-        ])
-      ) +
-
-      makeTable(
-        "المرتبات",
-        ["الرقم الوظيفي","الشهر","السنة","الراتب الأساسي","العلاوات","الاستقطاعات","الصافي","الحالة"],
-        salaries.map(item => [
-          employeeNumbers[item.employee_id] || "—",
-          item.month,
-          item.year,
-          money(item.basic_salary),
-          money(item.allowances),
-          money(item.deductions),
-          money(item.net_salary),
-          item.payment_status
-        ])
-      ) +
-
-      makeTable(
-        "العلاوات",
-        ["الرقم الوظيفي","نوع العلاوة","القيمة","الحالة"],
-        allowances.map(item => [
-          employeeNumbers[item.employee_id] || "—",
-          item.allowance_type,
-          money(item.amount),
-          item.status
-        ])
-      ) +
-
-      makeTable(
-        "الإفراجات المالية",
-        ["رقم الإفراج","القيمة","التاريخ","الحالة","ملاحظات"],
-        releases.map(item => [
-          item.release_number,
-          money(item.amount),
-          item.release_date || "—",
-          item.status,
-          item.notes || "—"
-        ])
-      );
-
-    status.textContent =
-      "تم الاتصال بقاعدة البيانات بنجاح. جميع البيانات المعروضة تجريبية.";
-
-    connectionStatus.textContent = "متصل";
-
-  } catch (error) {
-    console.error("Database error:", error);
-
-    status.textContent = "تعذر تحميل البيانات: " + error.message;
-    connectionStatus.textContent = "غير متصل";
-
-    resultsContainer.innerHTML = `
-      <div class="notice">
-        لم نتمكن من قراءة البيانات. تأكد من إعداد صلاحيات القراءة
-        وسياسات RLS في Supabase.
-      </div>
-    `;
-  } finally {
-    refreshButton.disabled = false;
-  }
-}
-
-document.getElementById("refreshDatabase")
-  .addEventListener("click", loadDatabase);
-
-/* السنة الحالية */
-document.getElementById("year").textContent =
-  String(new Date().getFullYear());
-
-/* بدء الاتصال */
-loadDatabase();
-
 </script>
-
 </body>
 </html>
