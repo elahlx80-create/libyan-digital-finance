@@ -3,31 +3,32 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d35">
 <title>منصة المالية الرقمية الليبية</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
- --navy:#101d35;--navy2:#1a2e4d;--gold:#c5a365;
- --bg:#f3f5f8;--white:#fff;--text:#202c40;
- --muted:#7b8798;--border:#e6eaf0;--red:#b74444;
- --green:#25815a;--shadow:0 5px 20px #15243b0b;
+:root{
+--navy:#101d35;--navy2:#1b3151;--gold:#c5a365;
+--bg:#f3f5f8;--white:#fff;--text:#263247;
+--muted:#7c8798;--border:#e6eaf0;--red:#b74444;
+--green:#25815a;--shadow:0 5px 20px #15243b0b
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--gold);color:#fff}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--gold);color:white}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-size:20px;font-weight:bold;color:#e1c17f}
 .brand small{display:block;color:#c3ccda;font-size:11px;font-weight:normal;margin-top:7px}
 .header-actions{display:flex;align-items:center;gap:12px;font-size:13px}
 main{max-width:1300px;margin:25px auto;padding:0 16px}
 .panel{background:white;border-radius:14px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
-.login{max-width:440px;margin:65px auto}
+.login{max-width:460px;margin:40px auto}
 h2{font-size:20px;margin:0 0 12px}
 h3{font-size:16px}
 p{line-height:1.8}
@@ -39,37 +40,36 @@ p{line-height:1.8}
 .danger{background:var(--red)}
 .success{background:var(--green)}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:18px}
 .stat{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
 .stat span{font-size:13px;color:var(--muted)}
-.stat strong{display:block;font-size:27px;margin-top:12px;color:var(--navy)}
+.stat strong{display:block;font-size:26px;margin-top:12px;color:var(--navy)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
 .tabs button{background:#edf0f5;color:var(--navy);font-size:13px}
 .tabs button.active{background:var(--navy);color:white}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px;margin:15px 0 22px}
 .table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:650px}
+table{border-collapse:collapse;width:100%;min-width:600px}
 th,td{text-align:right;padding:13px 11px;border-bottom:1px solid #edf0f4;font-size:13px}
 th{background:#f6f7f9;color:#5c687b;white-space:nowrap}
 td{color:#344156}
-.status{display:inline-block;background:#edf1f5;padding:5px 9px;border-radius:20px;font-size:11px}
 .notice{padding:12px;border-radius:9px;margin:12px 0;font-size:13px;white-space:pre-wrap;line-height:1.7}
 .notice.error{background:#fff0f0;color:#a42e2e}
 .notice.ok{background:#edf8f1;color:#23734d}
 .notice.info{background:#edf3fb;color:#294c78}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
 .toolbar input{max-width:300px}
-footer{text-align:center;color:#8490a2;padding:30px;font-size:12px}
-.small-btn{padding:7px 10px;font-size:11px}
+.status{display:inline-block;background:#edf1f5;padding:5px 9px;border-radius:20px;font-size:11px}
 .empty{text-align:center;color:var(--muted);padding:25px}
-#globalMessage{margin-bottom:15px}
+.small-btn{padding:7px 10px;font-size:11px}
+.linkbtn{background:none;color:#9a783c;padding:5px;text-decoration:underline}
+.section-title{border-right:4px solid var(--gold);padding-right:12px;margin:0 0 18px}
+footer{text-align:center;color:#8490a2;padding:30px;font-size:12px}
 @media(max-width:600px){
- header{padding:16px}
- .brand{font-size:17px}
- .panel{padding:16px}
- .login{margin:28px auto}
- .header-actions{width:100%;justify-content:space-between}
- .stat strong{font-size:23px}
+header{padding:16px}.brand{font-size:17px}
+.panel{padding:16px}.login{margin:22px auto}
+.header-actions{width:100%;justify-content:space-between}
+.stat strong{font-size:22px}
 }
 </style>
 </head>
@@ -78,582 +78,698 @@ footer{text-align:center;color:#8490a2;padding:30px;font-size:12px}
 <header>
  <div class="brand">
   المالية الرقمية الليبية
-  <small>منصة الخدمات المالية والإدارية — النسخة التجريبية</small>
+  <small>منصة الخدمات المالية والإدارية</small>
  </div>
  <div id="userArea" class="header-actions hidden">
   <span id="userName"></span>
-  <button id="logoutBtn" class="danger">تسجيل الخروج</button>
+  <button id="logoutBtn" class="danger">خروج</button>
  </div>
 </header>
 
 <main>
 
-<section id="loginSection" class="panel login">
- <h2>تسجيل دخول الإدارة</h2>
- <p class="muted">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
+<!-- تسجيل الدخول والتسجيل -->
+<section id="authSection" class="panel login">
+ <h2 id="authTitle">تسجيل الدخول</h2>
+ <p class="muted" id="authDescription">أهلاً بك في منصة المالية الرقمية الليبية.</p>
+
  <form id="loginForm">
   <div class="field">
-   <label for="email">البريد الإلكتروني</label>
-   <input id="email" type="email" required autocomplete="username">
+   <label>البريد الإلكتروني</label>
+   <input id="loginEmail" type="email" required autocomplete="username">
   </div>
   <div class="field">
-   <label for="password">كلمة المرور</label>
-   <input id="password" type="password" required autocomplete="current-password">
+   <label>كلمة المرور</label>
+   <input id="loginPassword" type="password" required autocomplete="current-password">
   </div>
-  <button id="loginBtn" class="primary" style="width:100%">تسجيل الدخول</button>
+  <button class="primary" id="loginBtn" style="width:100%">دخول</button>
  </form>
- <div id="loginMessage" aria-live="polite"></div>
+
+ <form id="signupForm" class="hidden">
+  <div class="field">
+   <label>الاسم الكامل</label>
+   <input id="signupName" required maxlength="120">
+  </div>
+  <div class="field">
+   <label>البريد الإلكتروني</label>
+   <input id="signupEmail" type="email" required autocomplete="email">
+  </div>
+  <div class="field">
+   <label>رقم الهاتف (اختياري)</label>
+   <input id="signupPhone" type="tel" maxlength="30">
+  </div>
+  <div class="field">
+   <label>كلمة المرور</label>
+   <input id="signupPassword" type="password" minlength="8" required autocomplete="new-password">
+  </div>
+  <button class="primary" id="signupBtn" style="width:100%">إنشاء حساب مواطن</button>
+ </form>
+
+ <div id="authMessage" aria-live="polite"></div>
+ <p style="text-align:center">
+  <button id="toggleAuth" class="linkbtn">إنشاء حساب مواطن جديد</button>
+ </p>
 </section>
 
-<section id="dashboard" class="hidden">
+<!-- لوحة المدير -->
+<section id="adminDashboard" class="hidden">
  <div class="panel">
   <div class="toolbar">
    <div>
-    <h2>لوحة التحكم الرئيسية</h2>
-    <p class="muted">إدارة ومتابعة الخدمات والبيانات المالية.</p>
+    <h2>لوحة إدارة المنصة</h2>
+    <p class="muted">إدارة ومتابعة البيانات والخدمات المالية.</p>
    </div>
-   <button id="refreshBtn" class="primary">تحديث البيانات</button>
+   <button id="adminRefresh" class="primary">تحديث البيانات</button>
   </div>
-  <div id="globalMessage" aria-live="polite"></div>
+  <div id="adminMessage"></div>
  </div>
 
  <div class="grid">
   <div class="stat"><span>الجهات الحكومية</span><strong id="countOrgs">—</strong></div>
   <div class="stat"><span>الموظفون</span><strong id="countEmployees">—</strong></div>
-  <div class="stat"><span>سجلات المرتبات</span><strong id="countSalaries">—</strong></div>
+  <div class="stat"><span>المرتبات</span><strong id="countSalaries">—</strong></div>
   <div class="stat"><span>العلاوات</span><strong id="countAllowances">—</strong></div>
-  <div class="stat"><span>الإفراجات المالية</span><strong id="countReleases">—</strong></div>
-  <div class="stat"><span>طلبات المواطنين</span><strong id="countRequests">—</strong></div>
+  <div class="stat"><span>الإفراجات</span><strong id="countReleases">—</strong></div>
+  <div class="stat"><span>الطلبات</span><strong id="countRequests">—</strong></div>
  </div>
 
  <div class="panel">
-  <nav class="tabs" aria-label="أقسام الإدارة">
-   <button class="active" data-tab="overview">الرئيسية</button>
-   <button data-tab="organizations">الجهات</button>
-   <button data-tab="employees">الموظفون</button>
-   <button data-tab="salaries">المرتبات</button>
-   <button data-tab="allowances">العلاوات</button>
-   <button data-tab="releases">الإفراجات</button>
-   <button data-tab="requests">طلبات المواطنين</button>
+  <nav class="tabs">
+   <button class="active" data-admin-tab="aOverview">الرئيسية</button>
+   <button data-admin-tab="aOrgs">الجهات</button>
+   <button data-admin-tab="aEmployees">الموظفون</button>
+   <button data-admin-tab="aSalaries">المرتبات</button>
+   <button data-admin-tab="aAllowances">العلاوات</button>
+   <button data-admin-tab="aReleases">الإفراجات</button>
+   <button data-admin-tab="aRequests">الطلبات</button>
   </nav>
 
-  <section id="overview" class="tabcontent">
-   <h2>مرحباً بك في لوحة الإدارة</h2>
-   <p class="muted">استخدم الأقسام أعلاه لمتابعة وإدارة بيانات المنصة التجريبية.</p>
-   <div class="notice info">هذه نسخة تجريبية تستخدم بيانات وهمية. لا تدخل بيانات مواطنين حقيقية.</div>
+  <section id="aOverview" class="admin-tab">
+   <h2>الرئيسية</h2>
+   <p class="muted">مرحباً بك في إدارة منصة المالية الرقمية.</p>
+   <div class="notice info">المنصة تجريبية وتستخدم بيانات وهمية.</div>
   </section>
 
-  <section id="organizations" class="tabcontent hidden">
-   <h2>إدارة الجهات الحكومية</h2>
+  <section id="aOrgs" class="admin-tab hidden">
+   <h2>إدارة الجهات</h2>
    <form id="orgForm" class="formgrid">
     <input name="name" placeholder="اسم الجهة" required maxlength="150">
     <input name="organization_type" placeholder="نوع الجهة" required maxlength="100">
     <button>إضافة جهة</button>
    </form>
-   <div class="toolbar">
-    <strong>قائمة الجهات</strong>
-    <input id="orgSearch" placeholder="بحث عن جهة...">
-   </div>
-   <div class="table-wrap">
-    <table><thead><tr><th>اسم الجهة</th><th>النوع</th><th>تاريخ الإنشاء</th></tr></thead><tbody id="orgRows"></tbody></table>
-   </div>
+   <div class="toolbar"><strong>قائمة الجهات</strong><input id="orgSearch" placeholder="بحث..."></div>
+   <div class="table-wrap"><table><thead><tr><th>الجهة</th><th>النوع</th><th>تاريخ الإنشاء</th></tr></thead><tbody id="orgRows"></tbody></table></div>
   </section>
 
-  <section id="employees" class="tabcontent hidden">
+  <section id="aEmployees" class="admin-tab hidden">
    <h2>إدارة الموظفين</h2>
    <form id="employeeForm" class="formgrid">
     <input name="employee_number" placeholder="الرقم الوظيفي" required maxlength="60">
-    <input name="job_title" placeholder="المسمى الوظيفي" maxlength="100">
-    <input name="grade" placeholder="الدرجة الوظيفية" maxlength="50">
+    <input name="job_title" placeholder="المسمى الوظيفي">
+    <input name="grade" placeholder="الدرجة">
     <select name="organization_id" id="employeeOrg" required><option value="">اختر الجهة</option></select>
     <button>إضافة موظف</button>
    </form>
-   <div class="toolbar">
-    <strong>قائمة الموظفين</strong>
-    <input id="employeeSearch" placeholder="بحث عن موظف...">
-   </div>
-   <div class="table-wrap">
-    <table><thead><tr><th>الرقم الوظيفي</th><th>المسمى</th><th>الدرجة</th><th>الجهة</th><th>الحالة</th></tr></thead><tbody id="employeeRows"></tbody></table>
-   </div>
+   <div class="toolbar"><strong>قائمة الموظفين</strong><input id="employeeSearch" placeholder="بحث..."></div>
+   <div class="table-wrap"><table><thead><tr><th>الرقم</th><th>المسمى</th><th>الدرجة</th><th>الجهة</th><th>الحالة</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
   </section>
 
-  <section id="salaries" class="tabcontent hidden">
+  <section id="aSalaries" class="admin-tab hidden">
    <h2>إدارة المرتبات</h2>
    <form id="salaryForm" class="formgrid">
     <select name="employee_id" id="salaryEmployee" required><option value="">اختر الموظف</option></select>
     <input name="month" type="number" min="1" max="12" placeholder="الشهر" required>
     <input name="year" type="number" min="2020" max="2100" placeholder="السنة" required>
-    <input name="basic_salary" type="number" min="0" step="0.01" placeholder="الراتب الأساسي" required>
-    <input name="allowances" type="number" min="0" step="0.01" placeholder="العلاوات" value="0">
-    <input name="deductions" type="number" min="0" step="0.01" placeholder="الاستقطاعات" value="0">
-    <button>إضافة سجل مرتب</button>
+    <input name="basic_salary" type="number" min="0" step=".01" placeholder="الأساسي" required>
+    <input name="allowances" type="number" min="0" step=".01" placeholder="العلاوات" value="0">
+    <input name="deductions" type="number" min="0" step=".01" placeholder="الاستقطاعات" value="0">
+    <button>إضافة مرتب</button>
    </form>
-   <div class="table-wrap">
-    <table><thead><tr><th>الموظف</th><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="salaryRows"></tbody></table>
-   </div>
+   <div class="table-wrap"><table><thead><tr><th>الموظف</th><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="salaryRows"></tbody></table></div>
   </section>
 
-  <section id="allowances" class="tabcontent hidden">
+  <section id="aAllowances" class="admin-tab hidden">
    <h2>إدارة العلاوات</h2>
    <form id="allowanceForm" class="formgrid">
     <select name="employee_id" id="allowanceEmployee" required><option value="">اختر الموظف</option></select>
-    <input name="allowance_type" placeholder="نوع العلاوة" required maxlength="100">
-    <input name="amount" type="number" min="0" step="0.01" placeholder="قيمة العلاوة" required>
+    <input name="allowance_type" placeholder="نوع العلاوة" required>
+    <input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required>
     <button>إضافة علاوة</button>
    </form>
-   <div class="table-wrap">
-    <table><thead><tr><th>الموظف</th><th>نوع العلاوة</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody id="allowanceRows"></tbody></table>
-   </div>
+   <div class="table-wrap"><table><thead><tr><th>الموظف</th><th>النوع</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody id="allowanceRows"></tbody></table></div>
   </section>
 
-  <section id="releases" class="tabcontent hidden">
+  <section id="aReleases" class="admin-tab hidden">
    <h2>الإفراجات المالية</h2>
    <form id="releaseForm" class="formgrid">
     <select name="organization_id" id="releaseOrg" required><option value="">اختر الجهة</option></select>
-    <input name="release_number" placeholder="رقم الإفراج" maxlength="80">
-    <input name="amount" type="number" min="0" step="0.01" placeholder="القيمة" required>
+    <input name="release_number" placeholder="رقم الإفراج">
+    <input name="amount" type="number" min="0" step=".01" placeholder="القيمة" required>
     <input name="release_date" type="date">
-    <input name="notes" placeholder="ملاحظات" maxlength="500">
+    <input name="notes" placeholder="ملاحظات">
     <button>إضافة إفراج</button>
    </form>
-   <div class="table-wrap">
-    <table><thead><tr><th>رقم الإفراج</th><th>الجهة</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="releaseRows"></tbody></table>
-   </div>
+   <div class="table-wrap"><table><thead><tr><th>الرقم</th><th>الجهة</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="releaseRows"></tbody></table></div>
   </section>
 
-  <section id="requests" class="tabcontent hidden">
+  <section id="aRequests" class="admin-tab hidden">
    <h2>طلبات المواطنين</h2>
-   <div class="table-wrap">
-    <table><thead><tr><th>نوع الطلب</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="requestRows"></tbody></table>
-   </div>
+   <div class="table-wrap"><table><thead><tr><th>النوع</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="adminRequestRows"></tbody></table></div>
   </section>
  </div>
 </section>
-</main>
 
-<footer>منصة المالية الرقمية الليبية — نسخة تجريبية تعليمية</footer>
+<!-- بوابة المواطن -->
+<section id="citizenDashboard" class="hidden">
+ <div class="panel">
+  <h2>بوابة المواطن</h2>
+  <p class="muted">مرحباً بك. يمكنك متابعة خدماتك وطلباتك المالية من هنا.</p>
+  <div id="citizenMessage"></div>
+ </div>
+
+ <div class="grid">
+  <div class="stat"><span>سجلات المرتبات</span><strong id="citizenSalaryCount">0</strong></div>
+  <div class="stat"><span>العلاوات</span><strong id="citizenAllowanceCount">0</strong></div>
+  <div class="stat"><span>طلباتي</span><strong id="citizenRequestCount">0</strong></div>
+  <div class="stat"><span>المستندات</span><strong id="citizenDocumentCount">0</strong></div>
+ </div>
+
+ <div class="panel">
+  <nav class="tabs">
+   <button class="active" data-citizen-tab="cHome">الرئيسية</button>
+   <button data-citizen-tab="cProfile">ملفي الشخصي</button>
+   <button data-citizen-tab="cSalary">المرتبات</button>
+   <button data-citizen-tab="cAllowances">العلاوات</button>
+   <button data-citizen-tab="cReleases">الإفراجات</button>
+   <button data-citizen-tab="cRequests">طلباتي</button>
+   <button data-citizen-tab="cDocuments">مستنداتي</button>
+  </nav>
+
+  <section id="cHome" class="citizen-tab">
+   <h2>الخدمات الإلكترونية</h2>
+   <p class="muted">من خلال هذه البوابة يمكنك متابعة سجلاتك وتقديم طلب جديد.</p>
+   <div class="notice info">تعتمد البيانات الظاهرة على ربط حسابك بسجل الموظف وصلاحيات قاعدة البيانات.</div>
+  </section>
+
+  <section id="cProfile" class="citizen-tab hidden">
+   <h2>الملف الشخصي</h2>
+   <form id="profileForm" class="formgrid">
+    <input id="profileName" name="full_name" placeholder="الاسم الكامل" required maxlength="120">
+    <input id="profilePhone" name="phone" placeholder="رقم الهاتف" maxlength="30">
+    <input id="profileEmail" disabled placeholder="البريد الإلكتروني">
+    <button>حفظ التعديلات</button>
+   </form>
+   <p class="muted">لا يمكن تعديل الصلاحية أو الجهة من بوابة المواطن.</p>
+  </section>
+
+  <section id="cSalary" class="citizen-tab hidden">
+   <h2>كشف المرتبات</h2>
+   <div class="table-wrap"><table><thead><tr><th>الشهر</th><th>السنة</th><th>الأساسي</th><th>العلاوات</th><th>الاستقطاعات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody id="citizenSalaryRows"></tbody></table></div>
+  </section>
+
+  <section id="cAllowances" class="citizen-tab hidden">
+   <h2>العلاوات</h2>
+   <div class="table-wrap"><table><thead><tr><th>نوع العلاوة</th><th>القيمة</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="citizenAllowanceRows"></tbody></table></div>
+  </section>
+
+  <section id="cReleases" class="citizen-tab hidden">
+   <h2>الإفراجات المرتبطة بجهتي</h2>
+   <div class="table-wrap"><table><thead><tr><th>رقم الإفراج</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="citizenReleaseRows"></tbody></table></div>
+  </section>
+
+  <section id="cRequests" class="citizen-tab hidden">
+   <h2>تقديم طلب جديد</h2>
+   <form id="citizenRequestForm" class="formgrid">
+    <select name="request_type" required>
+     <option value="">اختر نوع الطلب</option>
+     <option value="استفسار مالي">استفسار مالي</option>
+     <option value="مراجعة مرتب">مراجعة مرتب</option>
+     <option value="طلب علاوة">طلب علاوة</option>
+     <option value="تحديث بيانات">تحديث بيانات</option>
+     <option value="طلب مستند">طلب مستند</option>
+     <option value="طلب آخر">طلب آخر</option>
+    </select>
+    <textarea name="description" placeholder="اكتب تفاصيل الطلب" maxlength="1500"></textarea>
+    <button>إرسال الطلب</button>
+   </form>
+   <h3>حالة طلباتي</h3>
+   <div class="table-wrap"><table><thead><tr><th>نوع الطلب</th><th>الوصف</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="citizenRequestRows"></tbody></table></div>
+  </section>
+
+  <section id="cDocuments" class="citizen-tab hidden">
+   <h2>مستنداتي</h2>
+   <p class="muted">تعرض هذه الصفحة بيانات المستندات المسجلة في النظام. رفع الملفات يحتاج إعداد مساحة تخزين آمنة في Supabase.</p>
+   <div class="table-wrap"><table><thead><tr><th>اسم الملف</th><th>حالة المراجعة</th><th>تاريخ الإضافة</th></tr></thead><tbody id="citizenDocumentRows"></tbody></table></div>
+  </section>
+ </div>
+</section>
+
+</main>
+<footer>منصة المالية الرقمية الليبية — نسخة تجريبية</footer>
 
 <script>
 "use strict";
 
-/* إعداد الاتصال */
-const SUPABASE_URL = "https://noiqgmlkkaxdinawylgs.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Fn73hyGWfdZqXZZcngxcfA_dIScW4g9";
+/* إعداد Supabase */
+const SUPABASE_URL="https://noiqgmlkkaxdinawylgs.supabase.co";
+const SUPABASE_KEY="sb_publishable_Fn73hyGWfdZqXZZcngxcfA_dIScW4g9";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const $ = id => document.getElementById(id);
-
-let profile = null;
-let orgs = [];
-let employees = [];
-let loading = false;
-let activeUserId = null;
-let authVersion = 0;
-
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[char]));
+}[c]));
+const money=v=>Number(v||0).toLocaleString("ar-LY",{maximumFractionDigits:2});
 
-const money = value => Number(value || 0).toLocaleString("ar-LY", {
- maximumFractionDigits:2
-});
+let currentUser=null;
+let currentProfile=null;
+let orgs=[];
+let employees=[];
+let bootVersion=0;
+let loading=false;
+let adminData={};
+let citizenData={};
 
-function showMessage(message, type="info", target="globalMessage") {
- const box = $(target);
- if (!box) return;
- box.className = "notice " + type;
- box.textContent = message;
- box.classList.remove("hidden");
+function message(id,text,type="info"){
+ const el=$(id);
+ if(!el)return;
+ el.className="notice "+type;
+ el.textContent=text;
+ el.classList.remove("hidden");
 }
-
-function clearMessage(target="globalMessage") {
- const box = $(target);
- if (box) {
-  box.textContent = "";
-  box.className = "";
+function clearMessage(id){
+ const el=$(id);
+ if(el){el.textContent="";el.className="";}
+}
+function setRows(id,html,span=5){
+ $(id).innerHTML=html||`<tr><td colspan="${span}" class="empty">لا توجد بيانات</td></tr>`;
+}
+function setLoading(button,on,text="جارٍ التنفيذ..."){
+ if(!button)return;
+ if(on){
+  button.dataset.old=button.textContent;
+  button.textContent=text;
+  button.disabled=true;
+ }else{
+  button.textContent=button.dataset.old||button.textContent;
+  button.disabled=false;
  }
 }
-
-function setButtonLoading(button, active, activeText="جارٍ التنفيذ...") {
- if (!button) return;
- if (active) {
-  button.dataset.oldText = button.textContent;
-  button.textContent = activeText;
-  button.disabled = true;
- } else {
-  button.textContent = button.dataset.oldText || button.textContent;
-  button.disabled = false;
- }
-}
-
-function showLogin(message="") {
- $("loginSection").classList.remove("hidden");
- $("dashboard").classList.add("hidden");
+function showAuth(text=""){
+ $("authSection").classList.remove("hidden");
+ $("adminDashboard").classList.add("hidden");
+ $("citizenDashboard").classList.add("hidden");
  $("userArea").classList.add("hidden");
- $("password").value = "";
- if (message) showMessage(message,"error","loginMessage");
+ if(text)message("authMessage",text,"error");
 }
 
-function showDashboard() {
- $("loginSection").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
- $("userArea").classList.remove("hidden");
- $("userName").textContent = (profile?.full_name || "مدير النظام") +
-  " — " + (profile?.role || "");
-}
+/* تبديل الدخول والتسجيل */
+let signupMode=false;
+$("toggleAuth").addEventListener("click",()=>{
+ signupMode=!signupMode;
+ $("loginForm").classList.toggle("hidden",signupMode);
+ $("signupForm").classList.toggle("hidden",!signupMode);
+ $("authTitle").textContent=signupMode?"إنشاء حساب مواطن":"تسجيل الدخول";
+ $("authDescription").textContent=signupMode?
+  "أنشئ حساباً تجريبياً للوصول إلى بوابة المواطن.":
+  "أهلاً بك في منصة المالية الرقمية الليبية.";
+ $("toggleAuth").textContent=signupMode?"العودة إلى تسجيل الدخول":"إنشاء حساب مواطن جديد";
+ clearMessage("authMessage");
+});
 
 /* تسجيل الدخول */
-async function login(event) {
- event.preventDefault();
- const button = $("loginBtn");
- setButtonLoading(button,true,"جارٍ تسجيل الدخول...");
- clearMessage("loginMessage");
-
- try {
-  const { error } = await db.auth.signInWithPassword({
-   email:$("email").value.trim(),
-   password:$("password").value
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("loginBtn");
+ setLoading(btn,true,"جارٍ الدخول...");
+ clearMessage("authMessage");
+ try{
+  const {error}=await db.auth.signInWithPassword({
+   email:$("loginEmail").value.trim(),
+   password:$("loginPassword").value
   });
-  if (error) throw error;
- } catch(error) {
-  showMessage("تعذر تسجيل الدخول: " + error.message,"error","loginMessage");
- } finally {
-  setButtonLoading(button,false);
- }
-}
-
-async function logout() {
- try {
-  const {error} = await db.auth.signOut();
-  if(error) throw error;
-  profile = null;
-  activeUserId = null;
-  showLogin("تم تسجيل الخروج.");
- } catch(error) {
-  showMessage("تعذر تسجيل الخروج: " + error.message,"error");
- }
-}
-
-/* فحص صلاحية المستخدم */
-async function loadUserSession(session) {
- const version = ++authVersion;
- const user = session?.user;
-
- if (!user) {
-  profile = null;
-  activeUserId = null;
-  showLogin();
-  return;
- }
-
- if (activeUserId === user.id && profile) {
-  return;
- }
-
- activeUserId = user.id;
- profile = null;
-
- const {data,error} = await db
-  .from("profiles")
-  .select("id,full_name,role,organization_id")
-  .eq("id",user.id)
-  .maybeSingle();
-
- if (version !== authVersion) return;
-
- if (error || !data) {
-  await db.auth.signOut();
-  showLogin("تعذر قراءة ملف الحساب. تأكد من وجود سجل المستخدم في جدول profiles.");
-  return;
- }
-
- if (!["super_admin","ministry_admin","entity_admin"].includes(data.role)) {
-  await db.auth.signOut();
-  showLogin("هذا الحساب لا يملك صلاحية دخول لوحة الإدارة.");
-  return;
- }
-
- profile = data;
- showDashboard();
- await refreshAll();
-}
-
-/* تحميل البيانات */
-async function getRows(table, columns="*") {
- const {data,error} = await db.from(table)
-  .select(columns)
-  .limit(200);
-
- if(error) throw error;
- return data || [];
-}
-
-function setTableRows(id, html, colspan=5) {
- const body = $(id);
- if (!html) {
-  body.innerHTML = `<tr><td colspan="${colspan}" class="empty">لا توجد بيانات متاحة</td></tr>`;
- } else {
-  body.innerHTML = html;
- }
-}
-
-function orgName(id) {
- return orgs.find(item => item.id === id)?.name || "—";
-}
-
-function employeeName(id) {
- return employees.find(item => item.id === id)?.employee_number || "—";
-}
-
-function updateSelect(id, items, labelFn) {
- const select = $(id);
- const previous = select.value;
- select.innerHTML = '<option value="">اختر</option>' +
-  items.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(labelFn(item))}</option>`).join("");
-
- if(items.some(item => item.id === previous)) {
-  select.value = previous;
- }
-}
-
-async function refreshAll() {
- if (loading) return;
- loading = true;
-
- try {
-  showMessage("جارٍ تحميل بيانات المنصة...");
-  const results = await Promise.all([
-   getRows("organizations"),
-   getRows("employees"),
-   getRows("salary_records"),
-   getRows("allowances"),
-   getRows("financial_releases"),
-   getRows("citizen_requests")
-  ]);
-
-  [orgs,employees] = results;
-  const salaries = results[2];
-  const allowances = results[3];
-  const releases = results[4];
-  const requests = results[5];
-
-  $("countOrgs").textContent = orgs.length;
-  $("countEmployees").textContent = employees.length;
-  $("countSalaries").textContent = salaries.length;
-  $("countAllowances").textContent = allowances.length;
-  $("countReleases").textContent = releases.length;
-  $("countRequests").textContent = requests.length;
-
-  setTableRows("orgRows",orgs.map(x=>`
-   <tr>
-    <td>${escapeHTML(x.name)}</td>
-    <td>${escapeHTML(x.organization_type)}</td>
-    <td>${escapeHTML((x.created_at||"").slice(0,10))}</td>
-   </tr>`).join(""),3);
-
-  setTableRows("employeeRows",employees.map(x=>`
-   <tr>
-    <td>${escapeHTML(x.employee_number)}</td>
-    <td>${escapeHTML(x.job_title)}</td>
-    <td>${escapeHTML(x.grade)}</td>
-    <td>${escapeHTML(orgName(x.organization_id))}</td>
-    <td><span class="status">${escapeHTML(x.employment_status)}</span></td>
-   </tr>`).join(""),5);
-
-  setTableRows("salaryRows",salaries.map(x=>`
-   <tr>
-    <td>${escapeHTML(employeeName(x.employee_id))}</td>
-    <td>${escapeHTML(x.month)}</td>
-    <td>${escapeHTML(x.year)}</td>
-    <td>${money(x.basic_salary)}</td>
-    <td>${money(x.allowances)}</td>
-    <td>${money(x.deductions)}</td>
-    <td>${money(x.net_salary)}</td>
-    <td>${escapeHTML(x.payment_status)}</td>
-   </tr>`).join(""),8);
-
-  setTableRows("allowanceRows",allowances.map(x=>`
-   <tr>
-    <td>${escapeHTML(employeeName(x.employee_id))}</td>
-    <td>${escapeHTML(x.allowance_type)}</td>
-    <td>${money(x.amount)}</td>
-    <td>${escapeHTML(x.status)}</td>
-   </tr>`).join(""),4);
-
-  setTableRows("releaseRows",releases.map(x=>`
-   <tr>
-    <td>${escapeHTML(x.release_number)}</td>
-    <td>${escapeHTML(orgName(x.organization_id))}</td>
-    <td>${money(x.amount)}</td>
-    <td>${escapeHTML(x.release_date)}</td>
-    <td>${escapeHTML(x.status)}</td>
-   </tr>`).join(""),5);
-
-  setTableRows("requestRows",requests.map(x=>`
-   <tr>
-    <td>${escapeHTML(x.request_type)}</td>
-    <td>${escapeHTML(x.description)}</td>
-    <td>${escapeHTML(x.status)}</td>
-    <td>${escapeHTML((x.created_at||"").slice(0,10))}</td>
-    <td>
-     <button class="small-btn request-action" data-id="${escapeHTML(x.id)}" data-status="under_review">قيد المراجعة</button>
-     <button class="small-btn success request-action" data-id="${escapeHTML(x.id)}" data-status="completed">مكتمل</button>
-    </td>
-   </tr>`).join(""),5);
-
-  updateSelect("employeeOrg",orgs,x=>x.name);
-  updateSelect("releaseOrg",orgs,x=>x.name);
-  updateSelect("salaryEmployee",employees,x=>x.employee_number+" — "+(x.job_title||""));
-  updateSelect("allowanceEmployee",employees,x=>x.employee_number+" — "+(x.job_title||""));
-
-  clearMessage();
- } catch(error) {
-  showMessage("تعذر تحميل البيانات. تحقق من صلاحيات قاعدة البيانات والاتصال.\n" + error.message,"error");
- } finally {
-  loading = false;
- }
-}
-
-/* إضافة السجلات */
-async function submitInsert(formId, table, convert) {
- const form = $(formId);
-
- form.addEventListener("submit",async event=>{
-  event.preventDefault();
-  if (!profile) {
-   showMessage("انتهت الجلسة. سجّل الدخول مجدداً.","error");
-   return;
-  }
-
-  const button = form.querySelector('button[type="submit"],button:not([type])');
-  setButtonLoading(button,true);
-
-  try {
-   const formData = Object.fromEntries(new FormData(form).entries());
-   const record = convert(formData);
-   const {error} = await db.from(table).insert(record);
-   if(error) throw error;
-
-   form.reset();
-   await refreshAll();
-   showMessage("تمت إضافة السجل بنجاح.","ok");
-  } catch(error) {
-   showMessage("لم تتم الإضافة: " + error.message,"error");
-  } finally {
-   setButtonLoading(button,false);
-  }
- });
-}
-
-submitInsert("orgForm","organizations",data=>({
- name:data.name.trim(),
- organization_type:data.organization_type.trim()
-}));
-
-submitInsert("employeeForm","employees",data=>({
- employee_number:data.employee_number.trim(),
- job_title:data.job_title.trim() || null,
- grade:data.grade.trim() || null,
- organization_id:data.organization_id
-}));
-
-submitInsert("salaryForm","salary_records",data=>({
- employee_id:data.employee_id,
- month:Number(data.month),
- year:Number(data.year),
- basic_salary:Number(data.basic_salary),
- allowances:Number(data.allowances || 0),
- deductions:Number(data.deductions || 0),
- payment_status:"pending"
-}));
-
-submitInsert("allowanceForm","allowances",data=>({
- employee_id:data.employee_id,
- allowance_type:data.allowance_type.trim(),
- amount:Number(data.amount),
- status:"pending"
-}));
-
-submitInsert("releaseForm","financial_releases",data=>({
- organization_id:data.organization_id,
- release_number:data.release_number.trim() || null,
- amount:Number(data.amount),
- release_date:data.release_date || null,
- notes:data.notes.trim() || null,
- status:"pending"
-}));
-
-/* تحديث حالة الطلب */
-$("requestRows").addEventListener("click",async event=>{
- const button = event.target.closest(".request-action");
- if(!button) return;
-
- button.disabled = true;
- try {
-  const {error} = await db.from("citizen_requests")
-   .update({status:button.dataset.status})
-   .eq("id",button.dataset.id);
-
-  if(error) throw error;
-  await refreshAll();
-  showMessage("تم تحديث حالة الطلب.","ok");
- } catch(error) {
-  showMessage("تعذر تحديث الطلب: " + error.message,"error");
- } finally {
-  button.disabled = false;
- }
+  if(error)throw error;
+ }catch(err){
+  message("authMessage","تعذر تسجيل الدخول: "+err.message,"error");
+ }finally{setLoading(btn,false);}
 });
 
-/* التنقل بين الأقسام */
-document.querySelectorAll("[data-tab]").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("[data-tab]").forEach(item=>item.classList.remove("active"));
-  document.querySelectorAll(".tabcontent").forEach(item=>item.classList.add("hidden"));
-  button.classList.add("active");
-  $(button.dataset.tab).classList.remove("hidden");
+/* إنشاء حساب مواطن */
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("signupBtn");
+ setLoading(btn,true,"جارٍ إنشاء الحساب...");
+ clearMessage("authMessage");
+ try{
+  const email=$("signupEmail").value.trim();
+  const password=$("signupPassword").value;
+  const fullName=$("signupName").value.trim();
+  const phone=$("signupPhone").value.trim();
+
+  const {data,error}=await db.auth.signUp({
+   email,password,
+   options:{data:{full_name:fullName}}
+  });
+  if(error)throw error;
+
+  if(data.session){
+   /* ينشئ المشغل سجل profile تلقائياً عند إنشاء المستخدم */
+   message("authMessage","تم إنشاء الحساب. جارٍ فتح بوابة المواطن.","ok");
+  }else{
+   message("authMessage","تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد التسجيل، ثم ارجع وسجّل الدخول.","ok");
+  }
+ }catch(err){
+  message("authMessage","تعذر إنشاء الحساب: "+err.message,"error");
+ }finally{setLoading(btn,false);}
+});
+
+/* الخروج */
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await db.auth.signOut();
+ if(error){message("adminMessage",error.message,"error");return;}
+ currentUser=null;
+ currentProfile=null;
+ showAuth("تم تسجيل الخروج.");
+});
+
+/* جلسة المستخدم والصلاحيات */
+async function loadSession(session){
+ const version=++bootVersion;
+ if(!session?.user){
+  currentUser=null;
+  currentProfile=null;
+  showAuth();
+  return;
+ }
+
+ currentUser=session.user;
+ const {data,error}=await db.from("profiles")
+  .select("id,full_name,phone,role,organization_id")
+  .eq("id",session.user.id)
+  .maybeSingle();
+
+ if(version!==bootVersion)return;
+
+ if(error||!data){
+  await db.auth.signOut();
+  showAuth("لم يتم العثور على ملف الحساب في قاعدة البيانات. تحقق من مشغل إنشاء الملف الشخصي.");
+  return;
+ }
+
+ currentProfile=data;
+ $("authSection").classList.add("hidden");
+ $("userArea").classList.remove("hidden");
+ $("userName").textContent=data.full_name||"مستخدم المنصة";
+
+ if(["super_admin","ministry_admin","entity_admin"].includes(data.role)){
+  $("adminDashboard").classList.remove("hidden");
+  $("citizenDashboard").classList.add("hidden");
+  await loadAdmin();
+ }else if(data.role==="citizen"){
+  $("citizenDashboard").classList.remove("hidden");
+  $("adminDashboard").classList.add("hidden");
+  await loadCitizen();
+ }else{
+  await db.auth.signOut();
+  showAuth("نوع الحساب غير مصرح له باستخدام هذه الواجهة.");
+ }
+}
+
+/* وظائف مشتركة */
+async function rows(table,columns="*",orderColumn="created_at"){
+ let query=db.from(table).select(columns).limit(200);
+ if(orderColumn)query=query.order(orderColumn,{ascending:false});
+ const {data,error}=await query;
+ if(error)throw error;
+ return data||[];
+}
+function orgName(id){return orgs.find(x=>x.id===id)?.name||"—";}
+function employeeName(id){return employees.find(x=>x.id===id)?.employee_number||"—";}
+function fillSelect(id,items,label){
+ const select=$(id),old=select.value;
+ select.innerHTML='<option value="">اختر</option>'+
+ items.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join("");
+ if(items.some(x=>x.id===old))select.value=old;
+}
+
+/* لوحة المدير */
+async function loadAdmin(){
+ if(loading)return;
+ loading=true;
+ try{
+  message("adminMessage","جارٍ تحميل البيانات...");
+  const [o,e,s,a,r,q]=await Promise.all([
+   rows("organizations"),
+   rows("employees"),
+   rows("salary_records"),
+   rows("allowances"),
+   rows("financial_releases"),
+   rows("citizen_requests")
+  ]);
+  orgs=o;employees=e;
+  adminData={salaries:s,allowances:a,releases:r,requests:q};
+
+  $("countOrgs").textContent=o.length;
+  $("countEmployees").textContent=e.length;
+  $("countSalaries").textContent=s.length;
+  $("countAllowances").textContent=a.length;
+  $("countReleases").textContent=r.length;
+  $("countRequests").textContent=q.length;
+
+  setRows("orgRows",o.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.organization_type)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),3);
+
+  setRows("employeeRows",e.map(x=>`<tr><td>${esc(x.employee_number)}</td><td>${esc(x.job_title)}</td><td>${esc(x.grade)}</td><td>${esc(orgName(x.organization_id))}</td><td>${esc(x.employment_status)}</td></tr>`).join(""),5);
+
+  setRows("salaryRows",s.map(x=>`<tr><td>${esc(employeeName(x.employee_id))}</td><td>${esc(x.month)}</td><td>${esc(x.year)}</td><td>${money(x.basic_salary)}</td><td>${money(x.allowances)}</td><td>${money(x.deductions)}</td><td>${money(x.net_salary)}</td><td>${esc(x.payment_status)}</td></tr>`).join(""),8);
+
+  setRows("allowanceRows",a.map(x=>`<tr><td>${esc(employeeName(x.employee_id))}</td><td>${esc(x.allowance_type)}</td><td>${money(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join(""),4);
+
+  setRows("releaseRows",r.map(x=>`<tr><td>${esc(x.release_number)}</td><td>${esc(orgName(x.organization_id))}</td><td>${money(x.amount)}</td><td>${esc(x.release_date)}</td><td>${esc(x.status)}</td></tr>`).join(""),5);
+
+  setRows("adminRequestRows",q.map(x=>`<tr><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td><td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td><button class="small-btn request-status" data-id="${esc(x.id)}" data-status="under_review">مراجعة</button> <button class="small-btn success request-status" data-id="${esc(x.id)}" data-status="completed">مكتمل</button></td></tr>`).join(""),5);
+
+  fillSelect("employeeOrg",o,x=>x.name);
+  fillSelect("releaseOrg",o,x=>x.name);
+  fillSelect("salaryEmployee",e,x=>x.employee_number+" — "+(x.job_title||""));
+  fillSelect("allowanceEmployee",e,x=>x.employee_number+" — "+(x.job_title||""));
+  clearMessage("adminMessage");
+ }catch(err){
+  message("adminMessage","تعذر تحميل بعض البيانات: "+err.message,"error");
+ }finally{loading=false;}
+}
+
+/* إضافة سجلات الإدارة */
+function insertForm(formId,table,convert){
+ $(formId).addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const btn=form.querySelector("button");
+  setLoading(btn,true);
+  try{
+   const raw=Object.fromEntries(new FormData(form).entries());
+   const {error}=await db.from(table).insert(convert(raw));
+   if(error)throw error;
+   form.reset();
+   await loadAdmin();
+   message("adminMessage","تمت الإضافة بنجاح.","ok");
+  }catch(err){
+   message("adminMessage","تعذرت الإضافة: "+err.message,"error");
+  }finally{setLoading(btn,false);}
+ });
+}
+insertForm("orgForm","organizations",d=>({
+ name:d.name.trim(),organization_type:d.organization_type.trim()
+}));
+insertForm("employeeForm","employees",d=>({
+ employee_number:d.employee_number.trim(),
+ job_title:d.job_title.trim()||null,
+ grade:d.grade.trim()||null,
+ organization_id:d.organization_id
+}));
+insertForm("salaryForm","salary_records",d=>({
+ employee_id:d.employee_id,month:Number(d.month),year:Number(d.year),
+ basic_salary:Number(d.basic_salary),allowances:Number(d.allowances||0),
+ deductions:Number(d.deductions||0),payment_status:"pending"
+}));
+insertForm("allowanceForm","allowances",d=>({
+ employee_id:d.employee_id,allowance_type:d.allowance_type.trim(),
+ amount:Number(d.amount),status:"pending"
+}));
+insertForm("releaseForm","financial_releases",d=>({
+ organization_id:d.organization_id,
+ release_number:d.release_number.trim()||null,
+ amount:Number(d.amount),release_date:d.release_date||null,
+ notes:d.notes.trim()||null,status:"pending"
+}));
+
+$("adminRequestRows").addEventListener("click",async e=>{
+ const btn=e.target.closest(".request-status");
+ if(!btn)return;
+ btn.disabled=true;
+ try{
+  const {error}=await db.from("citizen_requests")
+   .update({status:btn.dataset.status}).eq("id",btn.dataset.id);
+  if(error)throw error;
+  await loadAdmin();
+  message("adminMessage","تم تحديث الطلب.","ok");
+ }catch(err){message("adminMessage",err.message,"error");}
+ finally{btn.disabled=false;}
+});
+
+/* بوابة المواطن */
+async function loadCitizen(){
+ message("citizenMessage","جارٍ تحميل بياناتك...");
+ try{
+  $("profileName").value=currentProfile.full_name||"";
+  $("profilePhone").value=currentProfile.phone||"";
+  $("profileEmail").value=currentUser.email||"";
+
+  const [s,a,r,q,d]=await Promise.all([
+   rows("salary_records"),
+   rows("allowances"),
+   rows("financial_releases"),
+   rows("citizen_requests"),
+   rows("documents")
+  ]);
+
+  citizenData={salaries:s,allowances:a,releases:r,requests:q,documents:d};
+
+  $("citizenSalaryCount").textContent=s.length;
+  $("citizenAllowanceCount").textContent=a.length;
+  $("citizenRequestCount").textContent=q.length;
+  $("citizenDocumentCount").textContent=d.length;
+
+  setRows("citizenSalaryRows",s.map(x=>`
+   <tr><td>${esc(x.month)}</td><td>${esc(x.year)}</td>
+   <td>${money(x.basic_salary)}</td><td>${money(x.allowances)}</td>
+   <td>${money(x.deductions)}</td><td>${money(x.net_salary)}</td>
+   <td>${esc(x.payment_status)}</td></tr>`).join(""),7);
+
+  setRows("citizenAllowanceRows",a.map(x=>`
+   <tr><td>${esc(x.allowance_type)}</td><td>${money(x.amount)}</td>
+   <td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),4);
+
+  setRows("citizenReleaseRows",r.map(x=>`
+   <tr><td>${esc(x.release_number)}</td><td>${money(x.amount)}</td>
+   <td>${esc(x.release_date)}</td><td>${esc(x.status)}</td></tr>`).join(""),4);
+
+  setRows("citizenRequestRows",q.map(x=>`
+   <tr><td>${esc(x.request_type)}</td><td>${esc(x.description)}</td>
+   <td>${esc(x.status)}</td><td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),4);
+
+  setRows("citizenDocumentRows",d.map(x=>`
+   <tr><td>${esc(x.file_name)}</td><td>${esc(x.review_status)}</td>
+   <td>${esc((x.created_at||"").slice(0,10))}</td></tr>`).join(""),3);
+
+  if(s.length===0){
+   message("citizenMessage","حسابك يعمل، لكن لا توجد مرتبات مرتبطة به حتى الآن. يجب أن يربط المدير حسابك بسجل الموظف.","info");
+  }else{
+   clearMessage("citizenMessage");
+  }
+ }catch(err){
+  message("citizenMessage","تعذر تحميل بعض بيانات حسابك: "+err.message,"error");
+ }
+}
+
+/* تحديث الملف الشخصي */
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=e.currentTarget.querySelector("button");
+ setLoading(btn,true);
+ try{
+  const full_name=$("profileName").value.trim();
+  const phone=$("profilePhone").value.trim();
+  const {error}=await db.from("profiles")
+   .update({full_name,phone})
+   .eq("id",currentUser.id);
+  if(error)throw error;
+  currentProfile.full_name=full_name;
+  currentProfile.phone=phone;
+  $("userName").textContent=full_name;
+  message("citizenMessage","تم حفظ بيانات الملف الشخصي.","ok");
+ }catch(err){
+  message("citizenMessage","تعذر تحديث الملف الشخصي: "+err.message,"error");
+ }finally{setLoading(btn,false);}
+});
+
+/* تقديم طلب مواطن */
+$("citizenRequestForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const btn=form.querySelector("button");
+ setLoading(btn,true);
+ try{
+  const data=Object.fromEntries(new FormData(form).entries());
+  const {error}=await db.from("citizen_requests").insert({
+   profile_id:currentUser.id,
+   request_type:data.request_type,
+   description:data.description.trim()||null,
+   status:"submitted"
+  });
+  if(error)throw error;
+  form.reset();
+  await loadCitizen();
+  message("citizenMessage","تم إرسال طلبك بنجاح.","ok");
+ }catch(err){
+  message("citizenMessage","تعذر إرسال الطلب: "+err.message,"error");
+ }finally{setLoading(btn,false);}
+});
+
+/* التبويبات */
+document.querySelectorAll("[data-admin-tab]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".admin-tab").forEach(x=>x.classList.add("hidden"));
+  btn.classList.add("active");
+  $(btn.dataset.adminTab).classList.remove("hidden");
+ });
+});
+document.querySelectorAll("[data-citizen-tab]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-citizen-tab]").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".citizen-tab").forEach(x=>x.classList.add("hidden"));
+  btn.classList.add("active");
+  $(btn.dataset.citizenTab).classList.remove("hidden");
  });
 });
 
 /* البحث */
-function addSearch(inputId,tableBodyId) {
- $(inputId).addEventListener("input",event=>{
-  const query = event.target.value.trim().toLowerCase();
-  $(tableBodyId).querySelectorAll("tr").forEach(row=>{
-   row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+function searchTable(inputId,bodyId){
+ $(inputId).addEventListener("input",e=>{
+  const value=e.target.value.toLowerCase().trim();
+  $(bodyId).querySelectorAll("tr").forEach(row=>{
+   row.style.display=row.textContent.toLowerCase().includes(value)?"":"none";
   });
  });
 }
-addSearch("orgSearch","orgRows");
-addSearch("employeeSearch","employeeRows");
+searchTable("orgSearch","orgRows");
+searchTable("employeeSearch","employeeRows");
 
-/* الأحداث */
-$("loginForm").addEventListener("submit",login);
-$("logoutBtn").addEventListener("click",logout);
-$("refreshBtn").addEventListener("click",refreshAll);
+$("adminRefresh").addEventListener("click",loadAdmin);
 
-/*
- نستخدم مستمع الجلسة بدون تنفيذ عمليات Supabase
- داخل callback مباشرة، لتجنب تعارض عمليات المصادقة.
-*/
+/* متابعة حالة المصادقة */
 db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT") {
-  profile = null;
-  activeUserId = null;
-  authVersion++;
-  showLogin();
+ if(event==="SIGNED_OUT"){
+  bootVersion++;
+  currentUser=null;
+  currentProfile=null;
+  showAuth();
   return;
  }
-
- if(session && (
-  event==="INITIAL_SESSION" ||
-  event==="SIGNED_IN" ||
-  event==="TOKEN_REFRESHED" ||
-  event==="USER_UPDATED"
- )) {
-  Promise.resolve().then(()=>loadUserSession(session));
+ if(session && ["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event)){
+  Promise.resolve().then(()=>loadSession(session));
  }
 });
+
+/* استعادة الجلسة عند فتح الموقع */
+(async()=>{
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  showAuth("تعذر استعادة الجلسة: "+error.message);
+  return;
+ }
+ await loadSession(data.session);
+})();
 </script>
 </body>
 </html>
