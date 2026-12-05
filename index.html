@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="نموذج تجريبي لواجهة منصة الخدمات المالية الرقمية للمواطن">
+  <title>المالية الرقمية | بوابة الخدمات</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101d35;
+      --navy-2: #1b3152;
+      --gold: #c6a45c;
+      --gold-light: #f5ecd8;
+      --ink: #17243a;
+      --muted: #68758a;
+      --surface: #ffffff;
+      --page: #f3f5f8;
+      --line: #e4e9f0;
+      --radius: 16px;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.7; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #e0b85f; outline-offset: 3px; }
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .site-header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--gold); border-radius: 13px; color: var(--gold); font-size: 25px; font-weight: 700; }
+    .brand-name { margin: 0; font-size: 19px; line-height: 1.35; }
+    .brand-caption { margin: 2px 0 0; color: #d8c38f; font-size: 11px; }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    .main-nav a { color: #f4f6fa; text-decoration: none; font-size: 14px; }
+    .main-nav a:hover { color: #e7c979; }
+    .hero { color: white; text-align: center; padding: 66px 18px 72px; background: radial-gradient(ellipse at 50% 0%, #29466f 0, var(--navy) 70%); }
+    .eyebrow { margin: 0 0 10px; color: #e4c77e; font-size: 13px; font-weight: 700; }
+    .hero h1 { margin: 0 auto 14px; max-width: 760px; font-size: clamp(28px, 5vw, 43px); line-height: 1.35; }
+    .hero p { max-width: 680px; margin: 0 auto; color: #d7dfeb; font-size: 15px; }
+    .primary-button { margin-top: 25px; padding: 12px 26px; border: 0; border-radius: 9px; background: var(--gold); color: var(--navy); font-weight: 700; }
+    .primary-button:hover { background: #d9bb77; }
+    main { padding-block: 42px 55px; }
+    .section { margin-top: 36px; }
+    .section:first-child { margin-top: 0; }
+    .section-heading { margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; color: var(--navy); font-size: 24px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .stat-card { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: 12px; }
+    .stat-card span { color: var(--muted); font-size: 13px; }
+    .stat-card strong { display: block; margin-top: 5px; color: var(--navy); font-size: 18px; }
+    .service-tools { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .search-wrap { width: min(100%, 340px); }
+    .search-wrap label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+    .search-wrap input { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #ccd5e1; border-radius: 9px; background: #fff; color: var(--ink); }
+    .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .service-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 225px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .18s ease, border-color .18s ease; }
+    .service-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .service-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 13px; background: var(--gold-light); font-size: 24px; }
+    .service-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 16px; }
+    .service-card p { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
+    .service-card button { margin-top: auto; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--navy); color: white; font-size: 13px; }
+    .service-card button:hover { background: var(--navy-2); }
+    .empty-state { display: none; padding: 20px; text-align: center; color: var(--muted); background: #fff; border: 1px dashed #cbd4e0; border-radius: 12px; }
+    .notice { margin-top: 30px; padding: 17px 19px; border: 1px solid #e8d7ad; border-radius: 12px; background: #fff9eb; color: #66532b; font-size: 13px; }
+    .site-footer { padding: 27px 16px; background: var(--navy); color: #d5deeb; text-align: center; font-size: 12px; }
+    .site-footer strong { color: #e1c47c; }
+    .site-footer p { margin: 4px 0 0; }
+    dialog { width: min(440px, calc(100% - 30px)); padding: 0; border: 1px solid #dce2eb; border-radius: 16px; color: var(--ink); box-shadow: 0 20px 70px #0004; }
+    dialog::backdrop { background: #081326aa; }
+    .dialog-content { padding: 24px; }
+    .dialog-content h2 { margin: 0 0 8px; color: var(--navy); font-size: 20px; }
+    .dialog-content p { margin: 0; color: var(--muted); font-size: 14px; }
+    .dialog-actions { display: flex; justify-content: flex-start; margin-top: 20px; }
+    .dialog-actions button { padding: 9px 18px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; }
+    @media (max-width: 850px) {
+      .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 520px); }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .main-nav { gap: 15px; }
+      .hero { padding: 48px 18px 54px; }
+      .stats { grid-template-columns: 1fr; }
+      .service-tools { align-items: stretch; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      .services { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="المالية الرقمية - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span>
+          <span class="brand-name">المالية الرقمية</span>
+          <span class="brand-caption">نموذج أولي للخدمات المالية للمواطن</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#about">عن النموذج</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <p class="eyebrow">نحو خدمات رقمية أكثر سهولة</p>
+    <h1>خدماتك المالية في مكان واحد</h1>
+    <p>واجهة تجريبية لاستعراض مجموعة من الخدمات المقترحة ومتابعة طريقة عمل المنصة قبل ربطها بأي أنظمة فعلية.</p>
+    <button class="primary-button" id="exploreButton" type="button">استكشف الخدمات</button>
+  </section>
+
+  <main class="container">
+    <section class="section" aria-labelledby="overviewTitle">
+      <div class="section-heading">
+        <h2 id="overviewTitle">نظرة عامة</h2>
+        <p>معلومات تعريفية عن هذه النسخة التجريبية</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span>الخدمات المعروضة</span><strong>4 خدمات</strong></div>
+        <div class="stat-card"><span>نوع النسخة</span><strong>نموذج تجريبي</strong></div>
+        <div class="stat-card"><span>حالة الربط الحكومي</span><strong>غير متصل</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="servicesTitle">
+      <div class="section-heading">
+        <h2 id="servicesTitle">بوابة الخدمات</h2>
+        <p>اختر إحدى البطاقات للتعرّف على الخدمة المقترحة</p>
+      </div>
+      <div class="service-tools">
+        <div>
+          <strong>الخدمات المتاحة في النموذج</strong>
+          <div style="color:var(--muted);font-size:12px">يمكنك البحث باسم الخدمة</div>
+        </div>
+        <div class="search-wrap">
+          <label for="serviceSearch">البحث عن خدمة</label>
+          <input id="serviceSearch" type="search" placeholder="مثال: المرتب أو المستندات" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="services" id="serviceList">
+        <article class="service-card" data-search="المرتب الرواتب كشف الراتب">
+          <span class="service-icon" aria-hidden="true">💳</span>
+          <h3>الاستعلام عن المرتب</h3>
+          <p>تصور لواجهة تعرض بيانات المرتب بعد الربط بمصدر معتمد.</p>
+          <button type="button" data-title="الاستعلام عن المرتب" data-description="هذه شاشة توضيحية فقط. عرض بيانات المرتب يتطلب ربطاً رسمياً وآمناً بمصدر البيانات المعتمد.">استعراض الخدمة</button>
+        </article>
+
+        <article class="service-card" data-search="الإفراجات المالية الإفراج المالي">
+          <span class="service-icon" aria-hidden="true">📋</span>
+          <h3>متابعة الإفراجات المالية</h3>
+          <p>تصور لمتابعة حالة الإجراءات والإفراجات المالية.</p>
+          <button type="button" data-title="متابعة الإفراجات المالية" data-description="هذه الخدمة غير متصلة حالياً بأي نظام حكومي. ستحتاج إلى واجهة ربط معتمدة وصلاحيات رسمية لعرض الحالات الفعلية.">استعراض الخدمة</button>
+        </article>
+
+        <article class="service-card" data-search="المستندات الطلبات النواقص">
+          <span class="service-icon" aria-hidden="true">📁</span>
+          <h3>المستندات والطلبات</h3>
+          <p>تصور لمتابعة الطلبات والمستندات المطلوبة لاستكمالها.</p>
+          <button type="button" data-title="المستندات والطلبات" data-description="هذه شاشة تجريبية. رفع المستندات وحفظها يحتاج إلى خادم آمن وسياسة واضحة لحماية البيانات الشخصية.">استعراض الخدمة</button>
+        </article>
+
+        <article class="service-card" data-search="سلم المرتبات الدرجة الوظيفية المحاكي">
+          <span class="service-icon" aria-hidden="true">🧮</span>
+          <h3>محاكي سلم المرتبات</h3>
+          <p>تصور لأداة حسابية تُجهّز لاحقاً وفق سلم معتمد ومحدّث.</p>
+          <button type="button" data-title="محاكي سلم المرتبات" data-description="لم تتم إضافة أي قيم أو معادلات رسمية بعد. يجب اعتماد جدول الدرجات والعلاوات والاستقطاعات قبل تقديم نتائج حسابية.">استعراض الخدمة</button>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" role="status">لا توجد خدمة مطابقة لكلمة البحث.</p>
+    </section>
+
+    <section class="notice" id="about" aria-label="تنويه">
+      <strong>تنويه:</strong> هذه واجهة أولية مستقلة لأغراض العرض والتطوير، وليست موقعاً حكومياً رسمياً ولا تمثل وزارة أو جهة عامة. لا يوجد تسجيل دخول أو حفظ بيانات أو اتصال بقواعد بيانات حكومية أو مصرفية في هذه النسخة. لا تُدخل أي بيانات شخصية أو مالية حقيقية.
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>المالية الرقمية</strong>
+    <p>نموذج أولي لمشروع الخدمات المالية الرقمية</p>
+    <p>© <span id="year">2026</span> — نسخة تجريبية</p>
+  </footer>
+
+  <dialog id="serviceDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
+    <div class="dialog-content">
+      <h2 id="dialogTitle">تفاصيل الخدمة</h2>
+      <p id="dialogDescription"></p>
+      <div class="dialog-actions">
+        <button type="button" id="closeDialog">إغلاق</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const exploreButton = document.getElementById("exploreButton");
+    const serviceSearch = document.getElementById("serviceSearch");
+    const serviceCards = Array.from(document.querySelectorAll(".service-card"));
+    const emptyState = document.getElementById("emptyState");
+    const serviceDialog = document.getElementById("serviceDialog");
+    const dialogTitle = document.getElementById("dialogTitle");
+    const dialogDescription = document.getElementById("dialogDescription");
+    const closeDialogButton = document.getElementById("closeDialog");
+
+    exploreButton.addEventListener("click", () => {
+      document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+    });
+
+    serviceCards.forEach((card) => {
+      const button = card.querySelector("button");
+      button.addEventListener("click", () => {
+        dialogTitle.textContent = button.dataset.title || "تفاصيل الخدمة";
+        dialogDescription.textContent = button.dataset.description || "هذه الخدمة ضمن مرحلة التطوير.";
+        if (typeof serviceDialog.showModal === "function") {
+          serviceDialog.showModal();
+        } else {
+          window.alert(dialogTitle.textContent + "\n\n" + dialogDescription.textContent);
+        }
+      });
+    });
+
+    closeDialogButton.addEventListener("click", () => serviceDialog.close());
+
+    serviceDialog.addEventListener("click", (event) => {
+      if (event.target === serviceDialog) serviceDialog.close();
+    });
+
+    serviceSearch.addEventListener("input", () => {
+      const query = serviceSearch.value.trim().toLocaleLowerCase("ar");
+      let visibleCount = 0;
+
+      serviceCards.forEach((card) => {
+        const searchableText = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("ar");
+        const matches = searchableText.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    });
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
